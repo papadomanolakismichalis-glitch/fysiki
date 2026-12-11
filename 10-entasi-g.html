@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πού μηδενίζεται η ένταση g</title>
+<meta name="claude:search" content="Διαδραστική εφαρμογή Φυσικής για μαθητές Λυκείου: βρίσκει το σημείο ανάμεσα σε δύο σώματα όπου μηδενίζεται η ένταση του πεδίου βαρύτητας. Ο μαθητής σέρνει ένα σημείο πάνω στην ευθεία, βλέπει τα διανύσματα των δύο εντάσεων να αλλάζουν. Μπορεί να αλλάξει μάζες και απόσταση. Έχει έτοιμα παραδείγματα όπως Γη–Σελήνη, σε νυχτερινό διαστημικό σχήμα.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ήρεμη, σχολική, καθαρή — σαν καλό φύλλο εργασίας
+   IDEA: χάρτης τροχιάς — το διάστημα ανάμεσα σε δύο ουράνια σώματα
+   PICTURE: ζωντανό σχήμα με Σ1, Σ2, σημείο Γ που σέρνεται και τα διανύσματα g1, g2
+   COLOUR AND TYPE: νυχτερινό διάστημα, μπλε (g1), κοραλλί (g2), ματζέντα για το σημείο μηδενισμού · Commissioner + Noto Serif για τα σύμβολα
+   LAYOUT: τίτλος, σχήμα, χειριστήρια, τέσσερα βήματα σε στήλη */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1022);--ink:light-dark(#141a2b,#e8ecf6);--mute:light-dark(#5a6378,#9aa4bb);--line:light-dark(#dde2ec,#26304a);--card:light-dark(#f5f7fb,#121a33);--sky:#0d1631;--g1:#5fb4ff;--g2:#ff8a65;--zero:#ff4fa3;--ok:light-dark(#0a7d55,#4fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:20px;margin:0 0 6px}
+.v{font-family:"Noto Serif",Georgia,serif;font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.intro{color:var(--mute);max-width:62ch;margin:0}
+.sky{background:var(--sky);color:#e8ecf6;border-radius:18px;padding:14px 14px 10px;margin-top:20px;box-shadow:0 10px 30px #0b10223a}
+.fig{position:relative;height:clamp(230px,36vw,320px);touch-action:none;cursor:grab}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:6px 4px 2px;font-size:15px}
+.msg{font-weight:600}
+.msg.zero{color:var(--zero)}
+.btn{font:600 15px/1 Commissioner,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--zero);border-color:var(--zero);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--zero);outline-offset:2px}
+.hint{color:#9aa4bb;font-size:13px;margin:4px 4px 0}
+</style>
+<section class="band">
+<div class="wrap">
+<h1>Πού μηδενίζεται η ένταση <span class="v">g</span>;</h1>
+<p class="intro">Σύρε το σημείο Γ πάνω στην ευθεία και δες πώς αλλάζουν οι δύο εντάσεις. Βρες το σημείο όπου εξουδετερώνονται.</p>
+<div class="sky">
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Σχήμα με τα δύο σώματα, το σημείο Γ και τις εντάσεις g1 και g2"></svg></div>
+<div class="status"><span class="msg" id="msg"></span><button class="btn solid" id="snap">Πήγαινε στο σημείο μηδενισμού</button></div>
+<p class="hint">Μπορείς να σύρεις το Γ και έξω από το τμήμα ΑΒ. Δες τι γίνεται εκεί με τις φορές των εντάσεων.</p>
+</div>
+</div>
+</section>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctrl label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.ctrl input,.ctrl select{width:100%;font:16px Commissioner,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.drow{display:flex;gap:8px}.drow select{width:84px;flex:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets .btn{border-color:var(--line);font-weight:600}
+.presets .btn[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:600px){.ctrl{grid-template-columns:1fr 1fr}.ctrl .full{grid-column:1/-1}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Τα δεδομένα της άσκησης</h2>
+<div class="ctrl">
+<div><label for="m1">Μάζα <span class="v">m</span>₁ (σώμα Σ₁)</label><input id="m1" type="number" min="0.001" step="any" inputmode="decimal"></div>
+<div><label for="m2">Μάζα <span class="v">m</span>₂ (σώμα Σ₂)</label><input id="m2" type="number" min="0.001" step="any" inputmode="decimal"></div>
+<div class="full"><label for="d">Απόσταση κέντρων <span class="v">d</span></label><div class="drow"><input id="d" type="number" min="0.001" step="any" inputmode="decimal"><select id="u" aria-label="Μονάδα απόστασης"><option>m</option><option>km</option></select></div></div>
+</div>
+<div class="presets" id="presets"></div>
+<p class="hint" style="color:var(--mute)">Τις μάζες μπορείς να τις γράψεις και ως λόγο, π.χ. 81 και 1 για M<sub>Γ</sub> = 81·M<sub>Σ</sub>.</p>
+</div>
+</section>
+
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('svg'),fig=$('fig');
+const presets=[
+ {n:'Γη – Σελήνη',a:'Γη',b:'Σελήνη',m1:81,m2:1,d:384000,u:'km'},
+ {n:'m₁ = 4·m₂',a:'Σ₁',b:'Σ₂',m1:4,m2:1,d:3,u:'m'},
+ {n:'Ίσες μάζες',a:'Σ₁',b:'Σ₂',m1:1,m2:1,d:10,u:'m'},
+ {n:'m₂ = 9·m₁',a:'Σ₁',b:'Σ₂',m1:1,m2:9,d:8,u:'m'}
+];
+let S={...presets[0]},pos=0.5,dragging=false;
+const nf=(v,dig=3)=>{if(!isFinite(v))return '–';const a=Math.abs(v);const p=a>=1000?0:a>=100?1:a>=1?Math.min(dig,3):4;return Number(v.toFixed(p)).toLocaleString('el-GR',{maximumFractionDigits:p})};
+const lam=()=>Math.sqrt(S.m1/S.m2);
+const u0=()=>{const l=lam();return l/(l+1)};
+function valid(){return S.m1>0&&S.m2>0&&S.d>0}
+
+$('presets').innerHTML=presets.map((p,i)=>`<button class="btn" data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S={...presets[+b.dataset.i]};pos=0.5;syncInputs();mark(+b.dataset.i);update()});
+function mark(i){for(const b of $('presets').children)b.setAttribute('aria-pressed',String(+b.dataset.i===i))}
+function syncInputs(){$('m1').value=S.m1;$('m2').value=S.m2;$('d').value=S.d;$('u').value=S.u}
+for(const id of ['m1','m2','d'])$(id).addEventListener('input',()=>{const v=parseFloat($(id).value.replace(',','.'));S[id]=v;S.a='Σ₁';S.b='Σ₂';mark(-1);update()});
+$('u').addEventListener('change',()=>{S.u=$('u').value;update()});
+$('snap').addEventListener('click',()=>{animateTo(u0())});
+
+function animateTo(t){const s=pos,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:500;
+ const f=n=>{const k=Math.min(1,(n-t0)/dur),e=1-(1-k)**3;pos=s+(t-s)*e;draw();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+const L=-0.3,R=1.3;
+function geom(){const W=fig.clientWidth,H=fig.clientHeight,pad=W<520?18:34;return{W,H,pad,y:H*0.52,X:u=>pad+(u-L)/(R-L)*(W-2*pad)}}
+function clampPos(u){u=Math.max(-0.28,Math.min(1.28,u));if(Math.abs(u)<0.04)u=u<0?-0.04:0.04;if(Math.abs(1-u)<0.04)u=u>1?1.04:0.96;return u}
+function arrow(x1,y,x2,col,lab,above){if(Math.abs(x2-x1)<2)return '';const dir=Math.sign(x2-x1),h=9;
+ return `<line x1="${x1}" y1="${y}" x2="${x2-dir*h}" y2="${y}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/><path d="M${x2},${y} L${x2-dir*h*1.4},${y-6} L${x2-dir*h*1.4},${y+6}Z" fill="${col}"/><text x="${x2}" y="${above?y-10:y+22}" text-anchor="${dir>0?'end':'start'}" fill="${col}" font-size="15" font-family="Noto Serif,serif" font-style="italic" font-weight="700">${lab}</text>`}
+function dim(xa,xb,y,lab){if(xb-xa<24)return '';return `<g stroke="#8ea0c8" stroke-width="1.2"><line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}"/><line x1="${xa}" y1="${y-5}" x2="${xa}" y2="${y+5}"/><line x1="${xb}" y1="${y-5}" x2="${xb}" y2="${y+5}"/></g><rect x="${(xa+xb)/2-26}" y="${y-10}" width="52" height="20" fill="#0d1631"/><text x="${(xa+xb)/2}" y="${y+5}" text-anchor="middle" fill="#c9d3ea" font-size="14" font-family="Noto Serif,serif" font-style="italic">${lab}</text>`}
+function rad(m,mm){return Math.min(30,11+7*Math.log10(m/mm))}
+
+function draw(){
+ const {W,H,pad,y,X}=geom();if(!W)return;
+ if(!valid()){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#c9d3ea" font-size="16">Γράψε θετικές τιμές για m₁, m₂ και d</text>`;$('msg').textContent='';return}
+ const mm=Math.min(S.m1,S.m2),rA=rad(S.m1,mm),rB=rad(S.m2,mm),xA=X(0),xB=X(1),xG=X(pos),z=u0(),xZ=X(z);
+ const g1=S.m1/pos**2,g2=S.m2/(1-pos)**2,gs=S.m1/z**2,sc=Math.min(80,(W-2*pad)*0.16),len=g=>Math.min(W*0.3,sc*g/gs);
+ const d1=pos>0?-1:1,d2=pos<1?1:-1;
+ let s=`<defs><radialGradient id="ga" cx=".35" cy=".35"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#1f5fb0"/></radialGradient><radialGradient id="gb" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8b93a6"/></radialGradient></defs>`;
+ for(let i=0;i<40;i++){const sx=(i*137.5%1)*W,sy=((i*71.3)%97)/97*H;s+=`<circle cx="${(i*97.31)%W}" cy="${sy}" r="${i%5?0.8:1.3}" fill="#fff" opacity="${0.25+(i%4)*0.12}"/>`}
+ s+=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="#3a4870" stroke-width="1.5" stroke-dasharray="4 6"/>`;
+ s+=`<line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="#7f8fb8" stroke-width="2"/>`;
+ s+=dim(xA,xB,y-rA-34>18?y-62:22,'d');
+ if(pos>0&&pos<1){s+=dim(xA,xG,y+58,'x');s+=dim(xG,xB,y+58,'d − x')}
+ s+=`<line x1="${xZ}" y1="${y-20}" x2="${xZ}" y2="${y+20}" stroke="#ff4fa3" stroke-width="2" stroke-dasharray="3 3" opacity=".7"/>`;
+ s+=`<circle cx="${xA}" cy="${y}" r="${rA}" fill="url(#ga)"/><circle cx="${xB}" cy="${y}" r="${rB}" fill="url(#gb)"/>`;
+ s+=`<text x="${xA}" y="${y+rA+20}" text-anchor="middle" fill="#e8ecf6" font-size="14" font-weight="600">${S.a} (Α)</text><text x="${xB}" y="${y+rB+20}" text-anchor="middle" fill="#e8ecf6" font-size="14" font-weight="600">${S.b} (Β)</text>`;
+ s+=arrow(xG,y-13,xG+d1*len(g1),'#5fb4ff','g₁',true);
+ s+=arrow(xG,y+13,xG+d2*len(g2),'#ff8a65','g₂',false);
+ const isZ=Math.abs(pos-z)<0.004;
+ s+=`<circle cx="${xG}" cy="${y}" r="16" fill="#ff4fa3" opacity="${isZ?0.35:0.15}"/><circle cx="${xG}" cy="${y}" r="7" fill="${isZ?'#ff4fa3':'#fff'}" stroke="#ff4fa3" stroke-width="2.5"/><text x="${xG}" y="${y-28>14?y-26:y+40}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Γ</text>`;
+ svg.innerHTML=s;
+ const m=$('msg');m.classList.toggle('zero',isZ);
+ if(pos<0||pos>1)m.textContent='Έξω από το ΑΒ: οι εντάσεις είναι ομόρροπες και δεν εξουδετερώνονται.';
+ else if(isZ)m.textContent='g₁ = g₂: οι εντάσεις εξουδετερώνονται! Αυτό είναι το σημείο.';
+ else m.textContent=`Αντίρροπες εντάσεις, αλλά g₁ ${g1>g2?'>':'<'} g₂ (g₁/g₂ = ${nf(g1/g2,2)}). Μετακίνησε το Γ ${g1>g2?'προς το Β':'προς το Α'}.`;
+}
+
+function fromEvt(e){const r=fig.getBoundingClientRect(),{pad,W}=geom();const u=L+(e.clientX-r.left-pad)/(W-2*pad)*(R-L);let p=clampPos(u);if(Math.abs(p-u0())<0.012)p=u0();pos=p;draw()}
+fig.addEventListener('pointerdown',e=>{dragging=true;fig.setPointerCapture(e.pointerId);fromEvt(e)});
+fig.addEventListener('pointermove',e=>{if(dragging)fromEvt(e)});
+fig.addEventListener('pointerup',()=>dragging=false);
+fig.addEventListener('pointercancel',()=>dragging=false);
+fig.tabIndex=0;fig.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pos=clampPos(pos+(e.key==='ArrowLeft'?-0.01:0.01));draw()}});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+function update(){if(valid())pos=clampPos(pos);draw()}
+syncInputs();update();
+}
+</script>
+</body>
+</html>

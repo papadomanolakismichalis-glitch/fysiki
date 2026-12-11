@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σύνθεση δύο δυνάμεων – Φυσική Α΄</title>
+<style>
+:root{color-scheme:light}
+
+:root{
+  --ink:#1d2433; --muted:#5b6475; --line:#dfe3ea; --bg:#f6f7f9; --paper:#fff;
+  --blue:#1f5fbf; --blue-soft:#eaf1fc; --green:#1d7a4c; --green-soft:#e8f5ee;
+  --amber:#a35d00; --amber-soft:#fff4e0; --red:#c0392b; --purple:#6b3fa0; --purple-soft:#f2ecfa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--blue);width:0;z-index:50}
+header.top{display:none}
+nav#toc{position:fixed;top:0;left:0;bottom:0;width:290px;background:var(--paper);border-right:1px solid var(--line);overflow-y:auto;padding:22px 16px 40px}
+nav#toc .brand{font-weight:700;font-size:15px;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+nav#toc .title{font-size:22px;font-weight:700;margin-bottom:18px}
+nav#toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:6px;font-size:15px;line-height:1.35}
+nav#toc a.l1{font-weight:700;margin-top:10px}
+nav#toc a.l2{padding-left:22px;color:#3a4252}
+nav#toc a.lsim{padding-left:22px;color:var(--green)}
+nav#toc a:hover{background:var(--bg)}
+nav#toc a.active{background:var(--blue-soft);color:var(--blue)}
+main{margin-left:290px;padding:30px 40px 80px}
+.page{max-width:900px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:40px 52px}
+.cover{text-align:center;padding:10px 0 30px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.cover h1{font-size:40px;margin:4px 0 0;color:var(--blue)}
+.cover .kicker{font-size:18px;color:var(--muted);font-weight:600}
+.cover img{max-width:420px;width:100%;margin-top:18px}
+.cover .cap{color:var(--muted);font-size:14px}
+h2{font-size:28px;color:var(--blue);margin:48px 0 10px;padding-top:10px;border-top:3px solid var(--blue-soft)}
+h3{font-size:21px;margin:32px 0 6px;color:#14305e}
+h4{font-size:18px;margin:22px 0 4px}
+p{margin:10px 0}
+.def,.law,.note,.hist,.ref{display:flow-root}
+.def,.law{border-left:5px solid var(--blue);background:var(--blue-soft);padding:12px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+.law{border-color:var(--purple);background:var(--purple-soft)}
+.note{border:1px solid #f1d7a6;background:var(--amber-soft);padding:12px 18px;border-radius:10px;margin:16px 0}
+.note>b:first-child,.ref>b:first-child{color:var(--amber)}
+.ref{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin:14px 0}
+.eq{text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:16px auto;line-height:1.9;width:fit-content;max-width:100%;border:1.5px solid #1d2433;padding:2px 14px}
+.m{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+v{position:relative;display:inline-block;line-height:1;padding-top:.14em;font-style:normal;font-family:"Times New Roman",Times,serif;font-size:1.06em}
+v::before{content:"";position:absolute;left:.04em;right:.14em;top:-.13em;border-top:.07em solid currentColor}
+v::after{content:"";position:absolute;right:-.03em;top:-.265em;border-left:.32em solid currentColor;border-top:.17em solid transparent;border-bottom:.17em solid transparent}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span{padding:0 4px;line-height:1.25}
+.sq{display:inline-flex;align-items:stretch;vertical-align:-.28em;line-height:1.2}
+.sq::before{content:"";width:.8em;flex:0 0 .8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62 L16 54 L40 97 L78 2.5 L100 2.5' fill='none' stroke='%231d2433' stroke-width='1.4' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%}
+.sq>span{border-top:1.4px solid #1d2433;padding:.08em .14em 0 .06em;margin-left:-.03em}
+.eq sup,.m sup{font-size:.68em;vertical-align:.55em;line-height:0}.eq sub,.m sub{font-size:.68em;vertical-align:-.25em;line-height:0}
+ul{padding-left:22px}li{margin:5px 0}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto}
+figure{margin-left:auto;margin-right:auto}
+figure.side{margin-right:0}
+figure.side{float:right;margin:6px 0 12px 22px}
+figure.side.small{width:28%}
+figcaption{font-size:14px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.4}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.row figure{flex:1 1 180px;margin:8px 0}
+.clear{clear:both}
+details.think{border:1px solid #cfe3d7;background:var(--green-soft);border-radius:10px;margin:18px 0;padding:0}
+details.think summary{cursor:pointer;list-style:none;padding:12px 18px;display:flow-root}
+details.think .qimg{float:right;width:30%;margin:0 0 6px 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:10px 0}.cols>div{min-width:0}
+.cols h4{margin-top:6px}
+details.think summary::-webkit-details-marker{display:none}
+details.think summary b{color:var(--green)}
+details.think summary::after{content:"Δες την απάντηση ▾";display:block;margin-top:8px;font-size:14px;font-weight:600;color:#fff;background:var(--green);width:max-content;padding:4px 12px;border-radius:20px}
+details.think[open] summary::after{content:"Κρύψε την απάντηση ▴";background:#6c8f7b}
+details.think .ans{padding:2px 18px 14px;border-top:1px dashed #b9d6c4}
+details.think .ans b:first-child{color:var(--green)}
+.hist{background:#faf7f0;border:1px solid #e7dcc4;border-radius:10px;padding:12px 18px;margin:16px 0}
+.hist h4{margin-top:0;color:#7a5a1e}
+/* simulations */
+.sim{border:2px solid #cfe0f7;border-radius:14px;margin:26px 0;background:#fbfdff;overflow:hidden;clear:both}
+.sim .sh{background:var(--blue);color:#fff;padding:9px 16px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.sim .sh small{font-weight:400;opacity:.85}
+.sim .sb{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:16px;align-items:start}
+.sim svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+.ctl label{display:block;font-size:14px;font-weight:600;margin:10px 0 2px}
+.ctl label span{float:right;color:var(--blue);font-family:"Cambria Math","Times New Roman",serif;font-size:16px}
+.ctl input[type=range]{width:100%}
+.ctl .out{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.ctl .out .big{font-size:19px;font-weight:700;color:var(--blue)}
+.ctl .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ctl button{font:inherit;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid #b9c9e6;background:#fff;cursor:pointer}
+.ctl button:hover{background:var(--blue-soft)}
+.ctl button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.sim .hint{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
+#menuBtn{display:none}
+@media (max-width:980px){
+  nav#toc{transform:translateX(-100%);transition:transform .25s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  nav#toc.open{transform:none}
+  main{margin-left:0;padding:60px 10px 60px}
+  .page{padding:24px 18px}
+  #menuBtn{display:block;position:fixed;top:10px;left:10px;z-index:45;font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 14px}
+  figure.side,figure.side.small,details.think .qimg{float:none;width:auto!important;max-width:360px;margin:12px auto;display:block}
+  .cols{grid-template-columns:1fr}
+  .sim .sb{grid-template-columns:1fr}
+}
+@media print{nav#toc,#menuBtn,#progress{display:none}main{margin:0;padding:0}.page{border:0}details.think{break-inside:avoid}}
+
+main{margin-left:0;padding:24px 16px 50px}
+.page{max-width:980px}
+.kick{color:var(--muted);font-weight:600;font-size:15px;margin:0}
+h1{font-size:clamp(24px,4vw,32px);color:var(--blue);margin:2px 0 10px;line-height:1.15}
+.lead{margin:6px 0}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+@media (max-width:980px){main{padding:14px 8px 40px}.page{padding:18px 14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><div class="page">
+<p class="kick">Φυσική Α΄ Λυκείου · Θεματική Ενότητα 1 · 1.2 Κανόνας του παραλληλογράμμου</p>
+<h1>Σύνθεση δύο δυνάμεων</h1>
+<p class="lead">Η συνισταμένη δύο δυνάμεων που σχηματίζουν γωνία φ έχει μέτρο:</p>
+<div class="eq">ΣF = <span class="sq"><span>F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>συνφ</span></span></div>
+<div class="sim" id="simCompose" data-title="Προσομοίωση: σύνθεση δύο δυνάμεων"></div>
+<p class="foot">Μετακίνησε τους δρομείς και πάτησε τα κουμπιά για να δεις πώς αλλάζουν τα μεγέθη.</p>
+</div></main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>{if(!isFinite(x))return "∞";const s=(Math.abs(x)<1e-12?0:x).toFixed(d);return s.replace("-","−").replace(".",",");};
+function sci(x,d=2){
+  if(x===0)return "0";
+  const e=Math.floor(Math.log10(Math.abs(x)));
+  if(e>=-2&&e<=4)return fmt(x,e<0?3:2);
+  let m=x/Math.pow(10,e);
+  if(Math.abs(m)>=9.995){m/=10;}
+  const ee=Math.floor(Math.log10(Math.abs(x/m))+0.5);
+  return fmt(m,d)+"·10<sup>"+String(ee).replace("-","−")+"</sup>";
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+
+/* ---------- table of contents, progress ---------- */
+(function toc(){
+  const box=$("tocLinks"); if(!box)return;
+  const items=[...document.querySelectorAll(".page h2, .page h3, .page .sim")];
+  const links=[];
+  items.forEach((el,i)=>{
+    if(!el.id)el.id="t"+i;
+    const a=document.createElement("a");
+    a.href="#"+el.id;
+    if(el.tagName==="H2"){a.className="l1";a.textContent=el.textContent;}
+    else if(el.tagName==="H3"){a.className="l2";a.textContent=el.textContent;}
+    else{a.className="lsim";a.textContent="▶ "+el.dataset.title.replace("Προσομοίωση: ","");}
+    a.addEventListener("click",()=>$("toc").classList.remove("open"));
+    box.appendChild(a);links.push([el,a]);
+  });
+  function onScroll(){
+    const h=document.documentElement;
+    $("progress").style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%";
+    let cur=null;
+    for(const [el,a] of links){ if(el.getBoundingClientRect().top<120) cur=a; }
+    links.forEach(([,a])=>a.classList.toggle("active",a===cur));
+    if(cur&&window.innerWidth>980){
+      const r=cur.getBoundingClientRect(),n=$("toc").getBoundingClientRect();
+      if(r.top<n.top+60||r.bottom>n.bottom-40) cur.scrollIntoView({block:"center"});
+    }
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+
+/* ---------- image sizes as in the PDF ---------- */
+(function sizeImgs(){
+  const TEXT_IN=6.9;
+  const page=document.querySelector(".page");
+  function apply(){
+    const cs=getComputedStyle(page);
+    const cw=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const narrow=window.innerWidth<=980;
+    document.querySelectorAll("img[data-in]").forEach(img=>{
+      const fig=img.closest("figure"); if(!fig)return;
+      const px=parseFloat(img.dataset.in)/TEXT_IN*cw;
+      img.style.width="100%";img.style.maxWidth="none";
+      fig.style.maxWidth=narrow?"100%":"none";
+      fig.style.flex="0 0 auto";
+      fig.style.width=Math.round(narrow?Math.min(px,cw):px)+"px";
+    });
+  }
+  apply();window.addEventListener("resize",apply);
+})();
+
+/* ---------- helpers for simulations ---------- */
+function mkSim(id,hint,vb,controls){
+  const el=$(id); if(!el)return null;
+  el.innerHTML=`<div class="sh">${el.dataset.title}<small>διαδραστικό</small></div>
+  <div class="sb"><div><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"></svg></div>
+  <div class="ctl">${controls}<div class="out"></div></div>
+  <p class="hint">${hint}</p></div>`;
+  return {svg:el.querySelector("svg"),out:el.querySelector(".out"),root:el};
+}
+function slider(id,label,min,max,step,val){
+  return `<label for="${id}">${label}<span id="${id}v"></span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+}
+function bind(ids,fn){ids.forEach(i=>$(i).addEventListener("input",fn));fn();}
+const num=id=>parseFloat($(id).value);
+function arrow(x1,y1,x2,y2,c,w=3,h=11){
+  const L=Math.hypot(x2-x1,y2-y1); if(L<2)return "";
+  const ux=(x2-x1)/L,uy=(y2-y1)/L, hh=Math.min(h,L*0.6), bx=x2-ux*hh, by=y2-uy*hh, px=-uy*hh*0.45, py=ux*hh*0.45;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${bx+px},${by+py} ${bx-px},${by-py}" fill="${c}"/>`;
+}
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||14}" fill="${o.c||"#1d2433"}" text-anchor="${o.a||"start"}" font-weight="${o.b?700:400}" ${o.it?'font-style="italic"':''}>${s}</text>`;
+const vecLbl=(x,y,s,sub,c,a="start")=>`<text x="${x}" y="${y}" font-size="16" fill="${c}" text-anchor="${a}" font-style="italic" font-family="Times New Roman,serif">${s}<tspan font-size="11" dy="4">${sub||""}</tspan></text>`;
+const BLUE="#1f5fbf",RED="#c0392b",GREEN="#1d7a4c",GREY="#8a93a3",AMBER="#b36b00",PURPLE="#6b3fa0";
+
+/* ---------- 1. Hooke ---------- */
+(function(){
+  const s=mkSim("simHooke","Δοκίμασε: διπλασίασε τη δύναμη F και δες τι παθαίνει η επιμήκυνση. Μετά άλλαξε το k: τι συμβαίνει στην κλίση της ευθείας;","0 0 540 340",
+    slider("hF","Δύναμη F",0,20,0.5,8)+slider("hk","Σταθερά ελατηρίου k",50,400,10,100)+
+    `<div class="btns"><button id="hx2">F × 2</button><button id="hhalf">F ÷ 2</button></div>`);
+  if(!s)return;
+  function draw(){
+    const F=num("hF"),k=num("hk"),dl=F/k;
+    $("hFv").textContent=fmt(F,1)+" N";$("hkv").textContent=k+" N/m";
+    const top=28,L0=100,ext=dl*400,L=L0+ext,cx=110;
+    let g=`<rect x="40" y="10" width="140" height="14" fill="#c9ced8"/>`;
+    for(let i=0;i<14;i++)g+=`<line x1="${44+i*10}" y1="10" x2="${38+i*10}" y2="4" stroke="#9aa2b1"/>`;
+    // spring zigzag
+    const n=16,y0=top+8,y1=top+L-8;let p=`M${cx},${top} L${cx},${y0}`;
+    for(let i=0;i<=n;i++){const y=y0+(y1-y0)*i/n;const x=cx+(i===0||i===n?0:(i%2?16:-16));p+=` L${x},${y}`;}
+    p+=` L${cx},${top+L}`;
+    g+=`<path d="${p}" fill="none" stroke="#3a4252" stroke-width="2.2"/>`;
+    g+=`<circle cx="${cx}" cy="${top+L+6}" r="6" fill="none" stroke="#3a4252" stroke-width="2.5"/>`;
+    const fl=Math.min(F*2.2,330-(top+L+14));g+=arrow(cx,top+L+12,cx,top+L+12+fl+0.01,RED,3.5)+vecLbl(cx+12,top+L+20+fl/2,"F","",RED);
+    // natural length marks
+    g+=`<line x1="135" y1="${top+L0}" x2="205" y2="${top+L0}" stroke="${GREY}" stroke-dasharray="5 4"/>`+txt(140,top+L0-5,"φυσικό μήκος",{size:11,c:GREY});
+    if(ext>4){g+=`<line x1="150" y1="${top+L}" x2="200" y2="${top+L}" stroke="${BLUE}" stroke-dasharray="5 4"/>`+arrow(190,top+L0+2,190,top+L,BLUE,1.8,8)+arrow(190,top+L-2,190,top+L0,BLUE,1.8,8)+txt(198,top+L0+ext/2+5,"Δℓ",{c:BLUE,b:1});}
+    // graph
+    const gx=270,gy=305,gw=250,gh=265,maxD=0.4,maxF=20;
+    const X=d=>gx+d/maxD*gw,Y=f=>gy-f/maxF*gh;
+    g+=`<rect x="${gx}" y="${gy-gh}" width="${gw}" height="${gh}" fill="#fafbfd" stroke="#e3e6ec"/>`;
+    for(let i=1;i<4;i++)g+=`<line x1="${X(i*0.1)}" y1="${gy}" x2="${X(i*0.1)}" y2="${gy-gh}" stroke="#eceef2"/>`+txt(X(i*0.1),gy+16,i*10,{size:11,a:"middle",c:GREY});
+    for(let i=1;i<4;i++)g+=`<line x1="${gx}" y1="${Y(i*5)}" x2="${gx+gw}" y2="${Y(i*5)}" stroke="#eceef2"/>`+txt(gx-5,Y(i*5)+4,i*5,{size:11,a:"end",c:GREY});
+    g+=arrow(gx,gy,gx+gw+12,gy,"#3a4252",1.6,8)+arrow(gx,gy,gx,gy-gh-12,"#3a4252",1.6,8);
+    g+=txt(gx+gw+6,gy+18,"Δℓ (cm)",{size:12,a:"end"})+txt(gx+6,gy-gh-4,"F (N)",{size:12});
+    const dEnd=Math.min(maxD,maxF/k);g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(dEnd)}" y2="${Y(k*dEnd)}" stroke="${BLUE}" stroke-width="2.5"/>`;
+    g+=`<line x1="${X(dl)}" y1="${gy}" x2="${X(dl)}" y2="${Y(F)}" stroke="${RED}" stroke-dasharray="3 3"/><line x1="${gx}" y1="${Y(F)}" x2="${X(dl)}" y2="${Y(F)}" stroke="${RED}" stroke-dasharray="3 3"/><circle cx="${X(dl)}" cy="${Y(F)}" r="5.5" fill="${RED}"/>`;
+    g+=txt(gx+gw-8,gy-gh+18,"κλίση = k",{size:12,a:"end",c:BLUE});
+    s.svg.innerHTML=g;
+    s.out.innerHTML=`Δℓ = <span class="m">F / k</span> = ${fmt(F,1)} / ${k}<br><span class="big">Δℓ = ${fmt(dl,3)} m = ${fmt(dl*100,1)} cm</span>`;
+  }
+  bind(["hF","hk"],draw);
+  $("hx2").onclick=()=>{$("hF").value=Math.min(20,num("hF")*2);draw();};
+  $("hhalf").onclick=()=>{$("hF").value=num("hF")/2;draw();};
+})();
+
+/* ---------- 2. composition ---------- */
+(function(){
+  const s=mkSim("simCompose","Δοκίμασε τις τρεις ειδικές περιπτώσεις με τα κουμπιά. Για ποια γωνία φ η συνισταμένη γίνεται μέγιστη; Για ποια ελάχιστη;","0 0 520 300",
+    slider("cF1","F₁",0,10,0.5,6)+slider("cF2","F₂",0,10,0.5,4)+slider("cP","Γωνία φ",0,180,1,60)+
+    `<div class="btns"><button data-p="0">Ομόρροπες (0°)</button><button data-p="90">Κάθετες (90°)</button><button data-p="180">Αντίρροπες (180°)</button></div>`);
+  if(!s)return;
+  function draw(){
+    const F1=num("cF1"),F2=num("cF2"),p=num("cP"),pr=rad(p);
+    $("cF1v").textContent=fmt(F1,1)+" N";$("cF2v").textContent=fmt(F2,1)+" N";$("cPv").textContent=p+"°";
+    const Rx=F1+F2*Math.cos(pr),Ry=F2*Math.sin(pr),R=Math.hypot(Rx,Ry),th=deg(Math.atan2(Ry,Rx));
+    const xs=[0,F1,F2*Math.cos(pr),Rx],ys=[0,F2*Math.sin(pr),Ry];
+    const minX=Math.min(...xs),maxX=Math.max(...xs),maxY=Math.max(...ys);
+    const sc=Math.min(26,400/Math.max(1,maxX-minX),220/Math.max(1,maxY));
+    const ox=60+(-minX)*sc+(400-(maxX-minX)*sc)/2,oy=265;
+    const ax=ox+F1*sc,ay=oy, bx=ox+F2*sc*Math.cos(pr),by=oy-F2*sc*Math.sin(pr);
+    let g=`<line x1="20" y1="${oy}" x2="500" y2="${oy}" stroke="#eef0f4"/>`;
+    if(p>0&&p<180&&F1>0&&F2>0)g+=`<polyline points="${ax},${ay} ${ax+bx-ox},${ay+by-oy} ${bx},${by}" fill="none" stroke="${GREY}" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+    // angle arcs
+    if(F2>0&&F1>0&&p>0){const r=34;g+=`<path d="M${ox+r},${oy} A${r},${r} 0 0 0 ${ox+r*Math.cos(pr)},${oy-r*Math.sin(pr)}" fill="none" stroke="${AMBER}" stroke-width="1.6"/>`+txt(ox+(r+12)*Math.cos(pr/2),oy-(r+12)*Math.sin(pr/2)+5,"φ",{c:AMBER,it:1,a:"middle",size:15});}
+    if(R>0.01&&Math.abs(th)>2&&F1>0){const r=60,t=rad(th);g+=`<path d="M${ox+r},${oy} A${r},${r} 0 0 0 ${ox+r*Math.cos(t)},${oy-r*Math.sin(t)}" fill="none" stroke="${GREEN}" stroke-width="1.4" stroke-dasharray="3 2"/>`+txt(ox+(r+10)*Math.cos(t/2),oy-(r+10)*Math.sin(t/2)+5,"θ",{c:GREEN,it:1,a:"middle",size:15});}
+    g+=arrow(ox,oy,ax,ay,BLUE,3.5)+arrow(ox,oy,bx,by,RED,3.5);
+    if(R>0.01)g+=arrow(ox,oy,ox+Rx*sc,oy-Ry*sc,GREEN,4.5,13);
+    g+=`<circle cx="${ox}" cy="${oy}" r="6" fill="#1d2433"/>`;
+    if(F1>0)g+=vecLbl(ax+4,ay+20,"F","1",BLUE);
+    if(F2>0)g+=vecLbl(bx+(p>90?-22:6),by-6,"F","2",RED);
+    if(R>0.01)g+=vecLbl(ox+Rx*sc+6,oy-Ry*sc-6,"ΣF","",GREEN);
+    s.svg.innerHTML=g;
+    let how="";
+    if(p===0)how="Ομόρροπες: ΣF = F₁ + F₂";
+    else if(p===180)how="Αντίρροπες: ΣF = |F₁ − F₂|";
+    else if(p===90)how="Κάθετες: ΣF = √(F₁² + F₂²)";
+    else how="ΣF = √(F₁² + F₂² + 2F₁F₂συνφ)";
+    s.out.innerHTML=`<div style="font-size:14px;color:#5b6475">${how}</div><span class="big">ΣF = ${fmt(R,2)} N</span><br>`+
+      (R<0.01?`<span class="ok">Οι δυνάμεις αλληλοεξουδετερώνονται!</span>`:`Γωνία της ΣF με την F₁: <b>θ = ${fmt(th,1)}°</b>`);
+  }
+  bind(["cF1","cF2","cP"],draw);
+  s.root.querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{$("cP").value=b.dataset.p;draw();});
+})();
+
+/* ---------- 3. resolution ---------- */
+(function(){
+  const s=mkSim("simResolve","Η συνιστώσα που «ακουμπά» τη γωνία φ υπολογίζεται με το συνφ, η απέναντι με το ημφ. Τι γίνεται με τις συνιστώσες για φ = 0° και φ = 90°;","0 0 420 320",
+    slider("rF","Δύναμη F",0,10,0.5,8)+slider("rP","Γωνία φ με τον άξονα x",0,90,1,35));
+  if(!s)return;
+  function draw(){
+    const F=num("rF"),p=num("rP"),pr=rad(p),Fx=F*Math.cos(pr),Fy=F*Math.sin(pr);
+    $("rFv").textContent=fmt(F,1)+" N";$("rPv").textContent=p+"°";
+    const ox=70,oy=280,sc=24;const ex=ox+Fx*sc,ey=oy-Fy*sc;
+    let g=arrow(ox-20,oy,400,oy,"#3a4252",1.6,9)+arrow(ox,oy+20,ox,20,"#3a4252",1.6,9)+txt(398,oy+20,"x",{a:"end",it:1})+txt(ox-16,30,"y",{it:1})+txt(ox-16,oy+18,"O",{});
+    g+=`<line x1="${ex}" y1="${ey}" x2="${ex}" y2="${oy}" stroke="${GREY}" stroke-dasharray="5 4"/><line x1="${ex}" y1="${ey}" x2="${ox}" y2="${ey}" stroke="${GREY}" stroke-dasharray="5 4"/>`;
+    if(F>0&&p>0){const r=40;g+=`<path d="M${ox+r},${oy} A${r},${r} 0 0 0 ${ox+r*Math.cos(pr)},${oy-r*Math.sin(pr)}" fill="#fde9c8" stroke="${AMBER}"/>`+txt(ox+(r+12)*Math.cos(pr/2),oy-(r+12)*Math.sin(pr/2)+5,"φ",{c:AMBER,it:1,a:"middle",size:15});}
+    g+=arrow(ox,oy,ex,oy,BLUE,4)+arrow(ox,oy,ox,ey,RED,4)+arrow(ox,oy,ex,ey,"#1d2433",3.5);
+    if(Fx>0.3)g+=vecLbl(ex,oy+22,"F","x",BLUE,"middle");
+    if(Fy>0.3)g+=vecLbl(ox-10,ey+4,"F","y",RED,"end");
+    if(F>0)g+=vecLbl(ex+8,ey-6,"F","","#1d2433");
+    s.svg.innerHTML=g;
+    s.out.innerHTML=`F<sub>x</sub> = F·συνφ = ${fmt(F,1)}·συν${p}°<br><span class="big" style="color:${BLUE}">F<sub>x</sub> = ${fmt(Fx,2)} N</span><br>F<sub>y</sub> = F·ημφ = ${fmt(F,1)}·ημ${p}°<br><span class="big" style="color:${RED}">F<sub>y</sub> = ${fmt(Fy,2)} N</span><div style="font-size:13px;color:#5b6475;margin-top:6px">Έλεγχος: √(F<sub>x</sub>² + F<sub>y</sub>²) = ${fmt(Math.hypot(Fx,Fy),2)} N</div>`;
+  }
+  bind(["rF","rP"],draw);
+})();
+
+/* ---------- 4. friction ---------- */
+(function(){
+  const s=mkSim("simFriction","Αύξησε σιγά σιγά την F. Πρόσεξε ότι όσο το κιβώτιο μένει ακίνητο, η στατική τριβή είναι ίση με την F. Τι συμβαίνει στην τριβή τη στιγμή που ξεκινά η κίνηση;","0 0 560 340",
+    slider("fF","Δύναμη που ασκούμε F",0,200,1,40)+slider("fm","Μάζα κιβωτίου m",10,40,1,20)+slider("fmo","Συντελεστής οριακής τριβής μ<sub>ορ</sub>",0.1,0.8,0.01,0.5)+slider("fmu","Συντελεστής τριβής ολίσθησης μ",0.1,0.8,0.01,0.4)+
+    `<div style="font-size:13px;color:#5b6475;margin-top:4px">g = 10 N/kg</div>`);
+  if(!s)return;
+  let off=0,moving=false,last=0;
+  function state(){
+    const F=num("fF"),m=num("fm");let mo=num("fmo"),mu=num("fmu");
+    if(mu>mo){mu=mo;$("fmu").value=mu;}
+    const N=m*10,Tor=mo*N,Tsl=mu*N;
+    const mov=F>Tor+1e-9;
+    return {F,m,mo,mu,N,Tor,Tsl,mov,T:mov?Tsl:F};
+  }
+  function draw(){
+    const st=state();
+    $("fFv").textContent=st.F+" N";$("fmv").textContent=st.m+" kg";$("fmov").textContent=fmt(st.mo,2);$("fmuv").textContent=fmt(st.mu,2);
+    moving=st.mov;
+    const fy=130,bw=70,bh=56,bx=150+off,by=fy-bh;
+    let g=`<rect x="0" y="${fy}" width="560" height="14" fill="#d9c7a7"/>`;
+    for(let i=0;i<56;i++)g+=`<line x1="${i*10}" y1="${fy+14}" x2="${i*10+8}" y2="${fy+3}" stroke="#bfa67b"/>`;
+    g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#e7c48c" stroke="#8a6534" stroke-width="2"/><line x1="${bx}" y1="${by}" x2="${bx+bw}" y2="${by+bh}" stroke="#8a6534"/><line x1="${bx+bw}" y1="${by}" x2="${bx}" y2="${by+bh}" stroke="#8a6534"/>`;
+    const sc=0.55;
+    if(st.F>0)g+=arrow(bx-st.F*sc-4,by+bh/2,bx-4,by+bh/2,RED,4)+vecLbl(bx-st.F*sc/2-6,by+bh/2-8,"F","",RED,"middle");
+    if(st.T>0)g+=arrow(bx+bw/2,fy-3,bx+bw/2-st.T*sc,fy-3,AMBER,4)+vecLbl(bx+bw/2-st.T*sc/2,fy+30,st.mov?"T":"T","",AMBER,"middle")+`<text x="${bx+bw/2-st.T*sc/2+8}" y="${fy+34}" font-size="11" fill="${AMBER}">${st.mov?"ολ":"στ"}</text>`;
+    g+=txt(540,22,st.mov?"Το κιβώτιο ΚΙΝΕΙΤΑΙ":"Το κιβώτιο μένει ΑΚΙΝΗΤΟ",{a:"end",b:1,c:st.mov?RED:GREEN,size:15});
+    // graph
+    const gx=60,gy=325,gw=470,gh=140,X=f=>gx+f/200*gw,Y=t=>gy-t/200*gh;
+    g+=`<rect x="${gx}" y="${gy-gh}" width="${gw}" height="${gh}" fill="#fafbfd" stroke="#e3e6ec"/>`;
+    g+=arrow(gx,gy,gx+gw+10,gy,"#3a4252",1.5,8)+arrow(gx,gy,gx,gy-gh-10,"#3a4252",1.5,8)+txt(gx+gw+6,gy-6,"F (N)",{size:12,a:"end"})+txt(gx+8,gy-gh+14,"Τριβή (N)",{size:12,a:"start"});
+    for(let f=50;f<=200;f+=50)g+=txt(X(f),gy+14,f,{size:11,a:"middle",c:GREY});
+    g+=`<polyline points="${X(0)},${Y(0)} ${X(st.Tor)},${Y(st.Tor)}" fill="none" stroke="${GREEN}" stroke-width="2.5"/>`;
+    g+=`<line x1="${X(st.Tor)}" y1="${Y(st.Tor)}" x2="${X(st.Tor)}" y2="${Y(st.Tsl)}" stroke="${GREY}" stroke-dasharray="3 3"/>`;
+    g+=`<line x1="${X(st.Tor)}" y1="${Y(st.Tsl)}" x2="${X(200)}" y2="${Y(st.Tsl)}" stroke="${AMBER}" stroke-width="2.5"/>`;
+    g+=`<line x1="${gx}" y1="${Y(st.Tor)}" x2="${X(st.Tor)}" y2="${Y(st.Tor)}" stroke="#d6dae2" stroke-dasharray="3 3"/>`+txt(gx-4,Y(st.Tor)+4,"Τ<tspan font-size='9' dy='3'>ορ</tspan>",{size:12,a:"end",c:GREEN});
+    g+=txt(X(st.Tor/2),Y(st.Tor/2)-10,"στατική",{size:11,c:GREEN,a:"end"})+txt(X(Math.min(190,(st.Tor+200)/2)),Y(st.Tsl)-6,"ολίσθησης",{size:11,c:AMBER,a:"middle"});
+    g+=`<circle cx="${X(st.F)}" cy="${Y(st.T)}" r="6" fill="${RED}" stroke="#fff" stroke-width="2"/>`;
+    s.svg.innerHTML=g;
+    s.out.innerHTML=`Ν = m·g = ${st.N} N<br>Τ<sub>ορ</sub> = μ<sub>ορ</sub>·Ν = ${fmt(st.Tor,1)} N<br>`+
+      (st.mov?`F &gt; Τ<sub>ορ</sub> → <span class="bad">κινείται</span><br><span class="big">Τ = μ·Ν = ${fmt(st.Tsl,1)} N</span>`
+             :`F ≤ Τ<sub>ορ</sub> → <span class="ok">ακίνητο</span><br><span class="big">Τ<sub>στ</sub> = F = ${fmt(st.F,1)} N</span>`);
+  }
+  function loop(t){
+    const dt=Math.min(50,t-(last||t));last=t;
+    if(moving){off+=dt*0.12;if(off>330)off=-140;draw();}
+    else if(off!==0&&Math.abs(off)>0){/* stay where it stopped */}
+    requestAnimationFrame(loop);
+  }
+  bind(["fF","fm","fmo","fmu"],draw);requestAnimationFrame(loop);
+})();
+
+/* ---------- 5. door ---------- */
+(function(){
+  const NEED=9;
+  const s=mkSim("simDoor","Η πόρτα χρειάζεται ροπή τουλάχιστον 9 N·m για να κλείσει. Βρες με ποια ελάχιστη δύναμη κλείνει όταν σπρώχνεις στο πόμολο και όταν σπρώχνεις κοντά στους μεντεσέδες. Τι γίνεται αν η γωνία α γίνει 0°;","0 0 480 330",
+    slider("dx","Απόσταση από τους μεντεσέδες x",0,0.9,0.05,0.3)+slider("dF","Δύναμη F",0,40,1,15)+slider("da","Γωνία α της F με την πόρτα",0,90,5,90)+
+    `<div class="btns"><button id="dPush" class="on">Σπρώξε!</button><button id="dReset">Άνοιξε ξανά</button></div>`);
+  if(!s)return;
+  let ang=70,anim=null,msg="";
+  const H={x:90,y:295},Lpx=255;
+  function draw(){
+    const x=num("dx"),F=num("dF"),a=num("da"),ar=rad(a);
+    $("dxv").textContent=fmt(x,2)+" m";$("dFv").textContent=F+" N";$("dav").textContent=a+"°";
+    const d=x*Math.sin(ar),tau=F*d;
+    const th=rad(ang),ux=Math.cos(th),uy=Math.sin(th);
+    const S=(X,Y)=>[H.x+X,H.y-Y];
+    let g=`<rect x="20" y="${H.y}" width="440" height="16" fill="#d8dce4"/>`+txt(200,H.y+34,"τοίχος (κάτοψη)",{size:12,c:GREY});
+    g+=`<path d="M${H.x+Lpx},${H.y} A${Lpx},${Lpx} 0 0 0 ${H.x+Lpx*Math.cos(rad(70))},${H.y-Lpx*Math.sin(rad(70))}" fill="none" stroke="#e3e6ec" stroke-dasharray="4 5"/>`;
+    const [ex,ey]=S(Lpx*ux,Lpx*uy);
+    g+=`<line x1="${H.x}" y1="${H.y}" x2="${ex}" y2="${ey}" stroke="#8a6534" stroke-width="12" stroke-linecap="round"/>`;
+    const [kx,ky]=S((Lpx-18)*ux,(Lpx-18)*uy);g+=`<circle cx="${kx}" cy="${ky}" r="6" fill="#d4a017" stroke="#7a5a1e"/>`;
+    g+=`<circle cx="${H.x}" cy="${H.y}" r="9" fill="#3a4252"/>`+txt(H.x-10,H.y+34,"μεντεσέδες",{size:12});
+    // point of application and force
+    const px=x/0.9*Lpx,[Px,Py]=S(px*ux,px*uy);
+    const nx=uy,ny=-ux; // closing direction (math coords)
+    const fx=Math.sin(ar)*nx-Math.cos(ar)*ux, fy=Math.sin(ar)*ny-Math.cos(ar)*uy;
+    if(F>0){
+      const len=20+F*2.6;
+      // line of action and lever arm
+      const k=((H.x-Px)*fx+(H.y-Py)*(-fy)); // projection in screen coords: f screen = (fx,-fy)
+      const fxs=fx,fys=-fy, Fx0=Px+fxs*k, Fy0=Py+fys*k;
+      g+=`<line x1="${Px-fxs*400}" y1="${Py-fys*400}" x2="${Px+fxs*400}" y2="${Py+fys*400}" stroke="${GREY}" stroke-dasharray="4 5"/>`;
+      if(d>0.005){g+=`<line x1="${H.x}" y1="${H.y}" x2="${Fx0}" y2="${Fy0}" stroke="${PURPLE}" stroke-width="2.5"/>`+txt((H.x+Fx0)/2+6,(H.y+Fy0)/2-6,"d",{c:PURPLE,b:1,it:1,size:16});}
+      g+=arrow(Px-fxs*len,Py-fys*len,Px,Py,RED,4)+vecLbl(Px-fxs*len-10,Py-fys*len-6,"F","",RED,"end");
+    }
+    g+=`<circle cx="${Px}" cy="${Py}" r="4.5" fill="${RED}"/>`;
+    if(msg)g+=txt(460,30,msg,{a:"end",b:1,c:msg.startsWith("Η πόρτα")?GREEN:RED,size:15});
+    s.svg.innerHTML=g;
+    const Fmin=d>1e-6?NEED/d:Infinity;
+    s.out.innerHTML=`Μοχλοβραχίονας d = x·ημα = ${fmt(d,2)} m<br><span class="big">τ = F·d = ${fmt(tau,1)} N·m</span><br>`+
+      (tau>=NEED?`<span class="ok">Αρκεί για να κλείσει!</span>`:`<span class="bad">Χρειάζονται ${NEED} N·m</span>`)+
+      `<div style="font-size:13px;color:#5b6475;margin-top:6px">Ελάχιστη δύναμη σε αυτό το σημείο: ${isFinite(Fmin)?fmt(Fmin,1)+" N":"καμία δεν αρκεί (d = 0)"}</div>`;
+    return tau;
+  }
+  bind(["dx","dF","da"],()=>{msg="";draw();});
+  $("dPush").onclick=()=>{
+    if(anim)return; const tau=draw();
+    if(ang<1){msg="Η πόρτα είναι ήδη κλειστή";draw();return;}
+    if(tau>=NEED){const step=()=>{ang=Math.max(0,ang-1.6);if(ang>0)anim=requestAnimationFrame(step);else{anim=null;msg="Η πόρτα έκλεισε!";}draw();};anim=requestAnimationFrame(step);}
+    else{let t=0;const base=ang;const step=()=>{t++;ang=base-2.2*Math.sin(t/3)*(t<18?1:0);if(t<20)anim=requestAnimationFrame(step);else{ang=base;anim=null;msg="Δεν κουνιέται…";}draw();};anim=requestAnimationFrame(step);}
+  };
+  $("dReset").onclick=()=>{if(anim)cancelAnimationFrame(anim);anim=null;ang=70;msg="";draw();};
+})();
+
+/* ---------- 6. ruler and coins (Varignon) ---------- */
+(function(){
+  const w=0.1,W=0.3;
+  const s=mkSim("simRuler","Βήμα 1: με τα κέρματα χωριστά ο χάρακας ισορροπεί. Βήμα 2: πάτησε «Ένα πάνω στο άλλο» και βρες πού πρέπει να μπουν τα δύο κέρματα μαζί για να ισορροπεί ξανά (η γόμα δεν μετακινείται).","0 0 540 250",
+    `<div class="btns"><button id="rSep" class="on">Κέρματα χωριστά</button><button id="rStk">Ένα πάνω στο άλλο</button></div>`+
+    `<div id="rSepC">`+slider("ra","Θέση 1ου κέρματος a",0,15,0.5,7.5)+slider("rb","Θέση 2ου κέρματος b",0,15,0.5,15)+`</div>`+
+    `<div id="rStkC" style="display:none">`+slider("rs","Θέση των δύο κερμάτων s",0,15,0.25,14)+`</div>`+
+    slider("re","Θέση γόμας e (αριστερά)",0,15,0.5,7.5)+
+    `<div style="font-size:13px;color:#5b6475;margin-top:4px">Βάρος κέρματος w = 0,1 N, βάρος γόμας 0,3 N. Οι αποστάσεις μετριούνται σε cm από τη ράχη του βιβλίου.</div>`);
+  if(!s)return;
+  let stacked=false;
+  function draw(){
+    const a=num("ra"),b=num("rb"),e=num("re"),sP=num("rs");
+    ["ra","rb","re"].forEach(i=>$(i+"v").textContent=fmt(num(i),1)+" cm");$("rsv").textContent=fmt(sP,2)+" cm";
+    const tE=W*e/100, tC=stacked?-2*w*sP/100:-w*(a+b)/100, tot=tE+tC;
+    const bal=Math.abs(tot)<0.00051;
+    const angle=bal?0:clamp(tot*900,-11,11); // + = left side down (counter-clockwise)
+    const cx=270,cy=140,sc=15;
+    let g=`<rect x="0" y="232" width="540" height="18" fill="#efe4cf"/>`;
+    g+=`<polygon points="${cx-48},232 ${cx},${cy+4} ${cx+48},232" fill="#5d7fb3" stroke="#3d5f93" stroke-width="2"/>`+txt(cx,222,"ΦΥΣΙΚΗ",{size:10,a:"middle",c:"#fff",b:1});
+    let r=`<rect x="${cx-15*sc-6}" y="${cy-8}" width="${30*sc+12}" height="9" rx="2" fill="#f4e3a1" stroke="#a08a3c"/>`;
+    for(let i=-15;i<=15;i++)r+=`<line x1="${cx+i*sc}" y1="${cy-8}" x2="${cx+i*sc}" y2="${cy-8+(i%5===0?6:3)}" stroke="#7d6c2b" stroke-width="1"/>`;
+    // eraser
+    r+=`<rect x="${cx-e*sc-14}" y="${cy-24}" width="28" height="16" rx="3" fill="#f08fa0" stroke="#b44c5e"/>`;
+    const coin=(x,k)=>`<ellipse cx="${x}" cy="${cy-11-k*6}" rx="11" ry="3.6" fill="#d9a520" stroke="#8a6512"/>`;
+    if(stacked){r+=coin(cx+sP*sc,0)+coin(cx+sP*sc,1);}
+    else{const same=Math.abs(a-b)<0.01;r+=coin(cx+a*sc,0)+coin(cx+b*sc,same?1:0);}
+    // weight arrows (in rotated frame they stay vertical-ish; small enough)
+    g+=`<g transform="rotate(${-angle} ${cx} ${cy})">${r}</g>`;
+    g+=txt(270,24,bal?"Ο χάρακας ισορροπεί οριζόντια ✔":(tot>0?"Γέρνει προς τη γόμα (αριστερά)":"Γέρνει προς τα κέρματα (δεξιά)"),{a:"middle",b:1,c:bal?GREEN:RED,size:15});
+    s.svg.innerHTML=g;
+    const f=v=>fmt(v,4);
+    s.out.innerHTML=`Ροπή γόμας: +${f(tE)} N·m<br>`+
+      (stacked?`Ροπή συνισταμένης (2w στη θέση s): −2·0,1·${fmt(sP/100,4)} = −${f(-tC)} N·m`
+              :`Ροπές κερμάτων: −0,1·${fmt(a/100,3)} − 0,1·${fmt(b/100,3)} = −${f(-tC)} N·m`)+
+      `<br><span class="big">Στ = ${tot>=0?"+":"−"}${f(Math.abs(tot))} N·m</span>`+
+      (stacked&&bal?`<div class="ok" style="margin-top:6px">Βρήκες το σημείο! s = ${fmt(sP,2)} cm. Η ροπή της συνισταμένης είναι ίση με το άθροισμα των ροπών των δύο βαρών.</div>`:"");
+  }
+  bind(["ra","rb","re","rs"],draw);
+  $("rSep").onclick=()=>{stacked=false;$("rSep").classList.add("on");$("rStk").classList.remove("on");$("rSepC").style.display="";$("rStkC").style.display="none";draw();};
+  $("rStk").onclick=()=>{stacked=true;$("rStk").classList.add("on");$("rSep").classList.remove("on");$("rSepC").style.display="none";$("rStkC").style.display="";draw();};
+})();
+
+/* ---------- 7. universal gravitation ---------- */
+(function(){
+  const G=6.67e-11,RICE=2.5e-4;
+  const s=mkSim("simGrav","Πάτησε «Απόσταση × 2» και σύγκρινε τη δύναμη πριν και μετά. Γιατί δεν νιώθουμε την έλξη του διπλανού μας;","0 0 520 220",
+    slider("gm1","Μάζα m₁",1,200,1,60)+slider("gm2","Μάζα m₂",1,200,1,60)+slider("gr","Απόσταση r",0.5,10,0.1,1)+
+    `<div class="btns"><button id="g2x">Απόσταση × 2</button><button id="g05">Απόσταση ÷ 2</button><button id="gSt">Δύο μαθητές (60 kg, 1 m)</button></div>`);
+  if(!s)return;
+  function draw(){
+    const m1=num("gm1"),m2=num("gm2"),r=num("gr"),F=G*m1*m2/r/r;
+    $("gm1v").textContent=m1+" kg";$("gm2v").textContent=m2+" kg";$("grv").textContent=fmt(r,1)+" m";
+    const R1=10+Math.cbrt(m1)*3.4,R2=10+Math.cbrt(m2)*3.4;
+    const x1=40+R1, gap=70+(r-0.5)/9.5*(420-2*R1-2*R2-70), x2=x1+R1+gap+R2;
+    const cy=105;
+    const al=clamp(18+(Math.log10(F)+9)*14,10,90);
+    let g=`<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#e3e6ec" stroke-dasharray="4 4"/>`;
+    g+=`<circle cx="${x1}" cy="${cy}" r="${R1}" fill="#cfe0f7" stroke="${BLUE}" stroke-width="2"/>`+txt(x1,cy+R1+20,"m₁",{a:"middle",b:1,c:BLUE});
+    g+=`<circle cx="${x2}" cy="${cy}" r="${R2}" fill="#f7d9d4" stroke="${RED}" stroke-width="2"/>`+txt(x2,cy+R2+20,"m₂",{a:"middle",b:1,c:RED});
+    const aL=Math.min(al,R1+gap/2-4,R2+gap/2-4);
+    g+=arrow(x1,cy,x1+aL,cy,GREEN,3.5)+arrow(x2,cy,x2-aL,cy,GREEN,3.5);
+    g+=arrow((x1+x2)/2,cy+80,x2,cy+80,"#3a4252",1.4,8)+arrow((x1+x2)/2,cy+80,x1,cy+80,"#3a4252",1.4,8)+txt((x1+x2)/2,cy+74,"r",{a:"middle",it:1,size:16});
+    g+=txt(260,26,"Ίσες και αντίθετες: δράση – αντίδραση",{a:"middle",size:13,c:GREEN});
+    s.svg.innerHTML=g;
+    const ratio=RICE/F;
+    s.out.innerHTML=`F<sub>g</sub> = G·m₁·m₂ / r²<br><span class="big">F<sub>g</sub> ≈ ${sci(F)} N</span><div style="font-size:13px;color:#5b6475;margin-top:6px">`+
+      (ratio>1?`Περίπου ${ratio<1e5?Math.round(ratio).toLocaleString("el-GR"):sci(ratio,1)} φορές μικρότερη από το βάρος ενός κόκκου ρυζιού (≈ 2,5·10<sup>−4</sup> N).`:`Μεγαλύτερη από το βάρος ενός κόκκου ρυζιού.`)+`</div>`;
+  }
+  bind(["gm1","gm2","gr"],draw);
+  $("g2x").onclick=()=>{$("gr").value=Math.min(10,num("gr")*2);draw();};
+  $("g05").onclick=()=>{$("gr").value=Math.max(0.5,num("gr")/2);draw();};
+  $("gSt").onclick=()=>{$("gm1").value=60;$("gm2").value=60;$("gr").value=1;draw();};
+})();
+
+/* ---------- 8. weight vs height and celestial body ---------- */
+(function(){
+  const G=6.67e-11;
+  const B={earth:{n:"Γη",M:5.97e24,R:6371,c:"#5b8fd6"},moon:{n:"Σελήνη",M:7.35e22,R:1737,c:"#b9bcc4"},mars:{n:"Άρης",M:6.42e23,R:3390,c:"#d2734a"},jup:{n:"Δίας",M:1.90e27,R:69911,c:"#d8b48a"}};
+  let cur="earth";
+  const s=mkSim("simWeight","Η μάζα του αστροναύτη δεν αλλάζει πουθενά. Τι αλλάζει όταν ανεβαίνει ψηλά ή όταν πηγαίνει σε άλλο ουράνιο σώμα;","0 0 420 330",
+    `<div class="btns">${Object.entries(B).map(([k,b])=>`<button data-b="${k}" class="${k===cur?"on":""}">${b.n}</button>`).join("")}</div>`+
+    slider("wm","Μάζα αστροναύτη m",30,120,1,70)+slider("wh","Ύψος h από την επιφάνεια",0,40000,100,0)+
+    `<div class="btns"><button data-h="0">Επιφάνεια</button><button data-h="400">400 km</button><button data-h="6371">6 371 km</button><button data-h="35786">35 786 km</button></div>`);
+  if(!s)return;
+  function draw(){
+    const b=B[cur],m=num("wm"),h=num("wh");
+    $("wmv").textContent=m+" kg";$("whv").textContent=h.toLocaleString("el-GR")+" km";
+    const r=(b.R+h)*1000,g=G*b.M/(r*r),g0=G*b.M/Math.pow(b.R*1000,2);
+    const cx=210,cy=175,Rpx=60,maxR=150;
+    const rp=Rpx+(maxR-Rpx)*Math.min(1,h/40000);
+    let gg=`<circle cx="${cx}" cy="${cy}" r="${maxR}" fill="none" stroke="#f0f2f6"/>`;
+    gg+=`<circle cx="${cx}" cy="${cy}" r="${Rpx}" fill="${b.c}" stroke="#3a4252" stroke-width="1.5"/>`+txt(cx,cy+5,b.n,{a:"middle",b:1,c:"#fff",size:15});
+    const ax=cx+rp*Math.cos(rad(-50)),ay=cy+rp*Math.sin(rad(-50));
+    const L=clamp(8+g*4.2,10,95);
+    gg+=arrow(ax,ay,ax-L*Math.cos(rad(-50)),ay-L*Math.sin(rad(-50)),RED,3.5);
+    gg+=`<circle cx="${ax}" cy="${ay}" r="7" fill="#fff" stroke="#1d2433" stroke-width="2"/>`;
+    gg+=vecLbl(ax+12,ay-4,"w","",RED);
+    if(h>0)gg+=`<line x1="${cx+Rpx*Math.cos(rad(-50))}" y1="${cy+Rpx*Math.sin(rad(-50))}" x2="${ax}" y2="${ay}" stroke="${GREY}" stroke-dasharray="3 3"/>`;
+    gg+=txt(10,22,"r = R + h = "+Math.round(b.R+h).toLocaleString("el-GR")+" km",{size:13,c:"#3a4252"});
+    s.svg.innerHTML=gg;
+    s.out.innerHTML=`g = G·M / (R + h)²<br><span class="big">g ≈ ${fmt(g,2)} N/kg</span><br>w = m·g ≈ <b>${fmt(m*g,0)} N</b><br>Μάζα: <b>${m} kg</b> (ίδια παντού)`+
+      `<div style="font-size:13px;color:#5b6475;margin-top:6px">Στη Γη (επιφάνεια) θα ζύγιζε ${fmt(m*9.81,0)} N. Εδώ: ${fmt(g/9.81*100,0)}% αυτού.</div>`;
+  }
+  bind(["wm","wh"],draw);
+  s.root.querySelectorAll("button[data-b]").forEach(btn=>btn.onclick=()=>{cur=btn.dataset.b;s.root.querySelectorAll("button[data-b]").forEach(x=>x.classList.toggle("on",x===btn));draw();});
+  s.root.querySelectorAll("button[data-h]").forEach(btn=>btn.onclick=()=>{$("wh").value=btn.dataset.h;draw();});
+})();
+
+/* ---------- 9. balance ---------- */
+(function(){
+  const PL={earth:{n:"Γη",g:9.81},moon:{n:"Σελήνη",g:1.62}};
+  let place="earth",mu=0,weights=[];
+  const W=[2,1,0.5,0.2,0.1];
+  const s=mkSim("simBalance","Πρόσθεσε σταθμά (κλικ στα κουμπιά) ή αφαίρεσέ τα (κλικ πάνω στο σταθμό στο τάσι) μέχρι να ισορροπήσει ο ζυγός. Μετά πήγαινε στη Σελήνη: ισορροπεί ακόμα;","0 0 520 300",
+    `<div style="font-size:14px;font-weight:600;margin-top:4px">Πρόσθεσε σταθμά:</div><div class="btns">${W.map(v=>`<button data-w="${v}">+ ${v>=1?v+" kg":Math.round(v*1000)+" g"}</button>`).join("")}</div>`+
+    `<div class="btns"><button id="bClr">Άδειασε το τάσι</button><button id="bNew">Νέο καρπούζι</button></div>`+
+    `<div style="font-size:14px;font-weight:600;margin-top:10px">Τόπος:</div><div class="btns"><button data-pl="earth" class="on">Γη</button><button data-pl="moon">Σελήνη</button></div>`);
+  if(!s)return;
+  function newMelon(){mu=Math.round((2+Math.random()*4)*10)/10;weights=[];}
+  function draw(){
+    const g=PL[place].g,mr=weights.reduce((a,b)=>a+b,0),diff=mu-mr,bal=Math.abs(diff)<0.001;
+    const a=bal?0:clamp(diff*9,-13,13),ar=rad(a);
+    const cx=260,cy=70,len=170;
+    const Lx=cx-len*Math.cos(ar),Ly=cy+len*Math.sin(ar),Rx=cx+len*Math.cos(ar),Ry=cy-len*Math.sin(ar);
+    let G=`<rect x="0" y="282" width="520" height="18" fill="#efe4cf"/>`;
+    G+=`<rect x="${cx-55}" y="268" width="110" height="14" rx="4" fill="#9aa2b1"/><rect x="${cx-7}" y="${cy}" width="14" height="200" fill="#b8bfcc"/>`;
+    G+=`<line x1="${Lx}" y1="${Ly}" x2="${Rx}" y2="${Ry}" stroke="#596276" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#3a4252"/>`;
+    // needle & scale
+    G+=`<path d="M${cx-26},${cy+58} A60,60 0 0 1 ${cx+26},${cy+58}" fill="none" stroke="#9aa2b1"/>`;
+    G+=`<line x1="${cx}" y1="${cy}" x2="${cx+60*Math.sin(-ar)}" y2="${cy+60*Math.cos(ar)}" stroke="${bal?GREEN:RED}" stroke-width="2.5"/>`;
+    const pan=(x,y)=>{const py=y+120;return `<line x1="${x}" y1="${y}" x2="${x-48}" y2="${py}" stroke="#8a93a3"/><line x1="${x}" y1="${y}" x2="${x+48}" y2="${py}" stroke="#8a93a3"/><path d="M${x-58},${py} Q${x},${py+22} ${x+58},${py}" fill="#dfe3ea" stroke="#8a93a3" stroke-width="2"/>`;};
+    G+=pan(Lx,Ly)+pan(Rx,Ry);
+    // melon
+    const my=Ly+120;G+=`<ellipse cx="${Lx}" cy="${my-26}" rx="44" ry="31" fill="#3f8f3a" stroke="#245a22" stroke-width="2"/>`;
+    for(let i=-2;i<=2;i++)G+=`<path d="M${Lx+i*14},${my-56} Q${Lx+i*19},${my-26} ${Lx+i*14},${my+4}" fill="none" stroke="#2a6a27" stroke-width="3"/>`;
+    G+=txt(Lx,my-20,bal?fmt(mu,1)+" kg":"? kg",{a:"middle",b:1,c:"#fff",size:15});
+    // weights on right pan
+    const ry=Ry+120;let xs=Rx-46,row=0;const sorted=[...weights].map((v,i)=>[v,i]).sort((p,q)=>q[0]-p[0]);
+    const hits=[];
+    sorted.forEach(([v,i])=>{const h=v>=2?34:v>=1?28:v>=0.5?22:v>=0.2?17:13,wd=v>=1?24:v>=0.5?18:14;
+      if(xs+wd>Rx+50){xs=Rx-46;row+=38;}
+      const y=ry-4-h-row;G+=`<g data-i="${i}" style="cursor:pointer"><rect x="${xs}" y="${y}" width="${wd}" height="${h}" rx="3" fill="#c7ccd6" stroke="#5d6575"/><rect x="${xs+wd*0.3}" y="${y-4}" width="${wd*0.4}" height="5" fill="#5d6575"/><text x="${xs+wd/2}" y="${y+h/2+4}" font-size="${v>=1?10:8}" text-anchor="middle" fill="#1d2433">${v>=1?v:Math.round(v*1000)}</text></g>`;
+      xs+=wd+3;});
+    // weight arrows
+    G+=arrow(Lx,my+10,Lx,my+10+Math.min(40,mu*g*1.2+6),RED,2.5,8)+arrow(Rx,ry+10,Rx,ry+10+(mr>0?Math.min(40,mr*g*1.2+6):0),RED,2.5,8);
+    G+=txt(Lx-8,Math.min(296,my+30),"w",{a:"end",it:1,c:RED})+(mr>0?txt(Rx-8,Math.min(296,ry+30),"w",{a:"end",it:1,c:RED}):"");
+    G+=txt(10,24,"Τόπος: "+PL[place].n+"  (g = "+fmt(g,2)+" N/kg)",{size:13,b:1});
+    if(bal)G+=txt(510,24,"Ισορροπία! ✔",{a:"end",b:1,c:GREEN,size:15});
+    s.svg.innerHTML=G;
+    s.svg.querySelectorAll("g[data-i]").forEach(el=>el.onclick=()=>{weights.splice(+el.dataset.i,1);draw();});
+    s.out.innerHTML=`Μάζα σταθμών: <b>${fmt(mr,1)} kg</b><br>Βάρος σταθμών: ${fmt(mr*g,2)} N<br>`+
+      (bal?`<span class="big">Μάζα καρπουζιού = ${fmt(mu,1)} kg</span><br>Βάρος καρπουζιού: ${fmt(mu*g,2)} N<div style="font-size:13px;color:#5b6475;margin-top:6px">Ένα δυναμόμετρο θα έδειχνε ${fmt(mu*g,1)} N εδώ (${PL[place].n}). Ο ζυγός όμως δείχνει ${fmt(mu,1)} kg και στη Γη και στη Σελήνη.</div>`
+          :(diff>0?`<span class="bad">Το καρπούζι είναι βαρύτερο</span>`:`<span class="bad">Τα σταθμά είναι βαρύτερα</span>`));
+  }
+  s.root.querySelectorAll("button[data-w]").forEach(b=>b.onclick=()=>{if(weights.length<24){weights.push(+b.dataset.w);draw();}});
+  s.root.querySelectorAll("button[data-pl]").forEach(b=>b.onclick=()=>{place=b.dataset.pl;s.root.querySelectorAll("button[data-pl]").forEach(x=>x.classList.toggle("on",x===b));draw();});
+  $("bClr").onclick=()=>{weights=[];draw();};
+  $("bNew").onclick=()=>{newMelon();draw();};
+  newMelon();draw();
+})();
+})();
+
+</script></body></html>

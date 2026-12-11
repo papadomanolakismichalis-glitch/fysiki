@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σχεδιάζοντας τις δυνάμεις</title>
+<meta name="claude:search" content="Διαδραστική εφαρμογή Φυσικής για μαθητές Λυκείου: πώς σχεδιάζουμε το βάρος, την κάθετη δύναμη στήριξης, την τάση νήματος, την τριβή ολίσθησης και τη δύναμη ελατηρίου σε ένα σώμα. Ο μαθητής αλλάζει τη γωνία κεκλιμένου επιπέδου, τη θέση εκκρεμούς, τη φορά ολίσθησης και το μήκος ελατηρίου και βλέπει τα διανύσματα να προσαρμόζονται. Μπορεί να κρύψει τη δύναμη για να μαντέψει πρώτα πού δείχνει, σαν φύλλο εργασίας με καρτέλες.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Noto+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ήρεμη, σχολική, καθαρή — σαν καλό φύλλο εργασίας
+   IDEA: πάγκος εργαστηρίου — κάθε καρτέλα ένα πείραμα με το σώμα και τις δυνάμεις του
+   PICTURE: ζωντανό σχήμα (κεκλιμένο, εκκρεμές, ελατήριο) με χρωματιστά διανύσματα
+   COLOUR AND TYPE: λευκό χαρτί, μελάνι, ένα χρώμα ανά δύναμη · Commissioner + Noto Serif για τα σύμβολα
+   LAYOUT: τίτλος, καρτέλες, σχήμα πάνω, ορισμός και χειριστήρια δίπλα ή από κάτω */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#151a28,#e9ecf5);--mute:light-dark(#5b6476,#9ca5b8);--line:light-dark(#dfe3eb,#2a3148);--card:light-dark(#f6f7fa,#161b2e);--stage:light-dark(#fbfbf8,#12172a);--obj:light-dark(#e9dcc3,#5a4b36);--objE:light-dark(#7a6444,#c9ad80);--hatch:light-dark(#9aa1ad,#5c6580);--w:light-dark(#2457c5,#6aa0ff);--n:light-dark(#0b7f86,#3fd0d8);--tv:light-dark(#c2304a,#ff7088);--tr:light-dark(#c96a00,#ffa53d);--fe:light-dark(#7a3fc6,#b98cff);--u:light-dark(#151a28,#e9ecf5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:800}
+.v{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.intro{color:var(--mute);max-width:64ch;margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:none;font:600 15px/1 Commissioner,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--tr);outline-offset:2px}
+</style>
+<section class="band">
+<div class="wrap">
+<h1>Σχεδιάζοντας τις δυνάμεις σ' ένα σώμα</h1>
+<p class="intro">Διάλεξε μια δύναμη, άλλαξε το σχήμα με τα χειριστήρια και δες πώς σχεδιάζεται. Θεωρούμε το σώμα υλικό σημείο, οπότε όλες οι δυνάμεις σχεδιάζονται με αρχή το κέντρο του. Με το «Κρύψε τη δύναμη» μπορείς πρώτα να μαντέψεις πού δείχνει.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.side h2{margin:0 0 6px;font-size:22px;line-height:1.2}
+.side p{margin:6px 0}
+.rule{border-left:4px solid var(--c);padding:6px 0 6px 12px;margin:10px 0;font-weight:600}
+.ctl{margin:14px 0 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:2px}
+.ctl output{color:var(--ink);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--c);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 15px/1 Commissioner,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.btn.main{border-color:var(--c);color:var(--c)}
+.state{margin-top:12px;font-weight:700;color:var(--c)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap lab">
+<div class="stage"><svg id="svg" viewBox="0 0 600 380" role="img" aria-label="Σχήμα με το σώμα και τις δυνάμεις"></svg></div>
+<div class="side" id="side"></div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>`var(--${n})`;
+const F={w:{s:'w',c:'w',n:'Βάρος'},n:{s:'N',c:'n',n:'Κάθετη δύναμη στήριξης'},tv:{s:'T<tspan font-size="14" dy="5">ν</tspan>',h:'T<sub>ν</sub>',c:'tv',n:'Τάση του νήματος'},tr:{s:'T',c:'tr',n:'Τριβή ολίσθησης'},fe:{s:'F<tspan font-size="14" dy="5">ελ</tspan>',h:'F<sub>ελ</sub>',c:'fe',n:'Δύναμη ελατηρίου'}};
+const tabs=[
+ {id:'w',t:'Βάρος',c:'w'},{id:'n',t:'Κάθετη στήριξη',c:'n'},{id:'tv',t:'Τάση νήματος',c:'tv'},{id:'tr',t:'Τριβή',c:'tr'},{id:'fe',t:'Ελατήριο',c:'fe'},{id:'all',t:'Όλες μαζί',c:'ink'}
+];
+const S={tab:'w',th:25,ph:30,dir:1,len:170,hide:false,show:{w:true,n:true,tr:true}};
+
+$('tabs').innerHTML=tabs.map(t=>`<button class="tab" role="tab" id="t-${t.id}" data-id="${t.id}" style="--c:${css(t.c)}"><i></i>${t.t}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.tab=b.dataset.id;S.hide=false;render(true)});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=tabs.findIndex(t=>t.id===S.tab),j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;S.tab=tabs[j].id;S.hide=false;render(true);$('t-'+S.tab).focus()});
+
+const R=d=>d*Math.PI/180;
+function arrow(x,y,dx,dy,col,lab,lo){const L=Math.hypot(dx,dy);if(L<3)return '';const ux=dx/L,uy=dy/L,h=14,x2=x+dx,y2=y+dy,bx=x2-ux*h,by=y2-uy*h;
+ const o=lo||{},lx=x2+ux*(o.k??20)+(o.ox||0),ly=y2+uy*(o.k??20)+(o.oy||0)+7;
+ return `<g><line x1="${x}" y1="${y}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${x2},${y2} L${bx-uy*7},${by+ux*7} L${bx+uy*7},${by-ux*7}Z" fill="${col}"/><text x="${lx}" y="${ly}" text-anchor="middle" fill="${col}" font-family="Noto Serif,serif" font-style="italic" font-weight="700" font-size="22">${lab}</text><line x1="${lx-9}" y1="${ly-23}" x2="${lx+9}" y2="${ly-23}" stroke="${col}" stroke-width="1.6"/><path d="M${lx+10},${ly-23} l-5,-3 v6z" fill="${col}"/></g>`}
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/>`;
+function hatchLine(x1,y1,x2,y2,side){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,n=Math.floor(L/16);let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ for(let i=0;i<=n;i++){const px=x1+ux*i*16,py=y1+uy*i*16;s+=`<line x1="${px}" y1="${py}" x2="${px+side*(-uy*10)-ux*8}" y2="${py+side*(ux*10)-uy*8}" stroke="var(--hatch)" stroke-width="1.5"/>`}return s}
+function box(cx,cy,ang,w,h){return `<g transform="translate(${cx} ${cy}) rotate(${-ang})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="5" fill="var(--obj)" stroke="var(--objE)" stroke-width="2.5"/><line x1="${-w/2+8}" y1="${-h/2+10}" x2="${w/2-8}" y2="${-h/2+10}" stroke="var(--objE)" stroke-width="1.5" opacity=".6"/></g>`}
+
+function incline(opt){
+ const th=S.th,ox=70,oy=330,L=470,e=[Math.cos(R(th)),-Math.sin(R(th))],n=[-Math.sin(R(th)),-Math.cos(R(th))];
+ const top=[ox+e[0]*L,oy+e[1]*L];
+ let s=`<path d="M${ox},${oy} L${top[0]},${top[1]} L${top[0]},${oy} Z" fill="var(--line)" opacity=".55"/>`+hatchLine(ox,oy,top[0],top[1],1);
+ if(th>0)s+=`<path d="M${ox+46},${oy} A46 46 0 0 0 ${ox+46*Math.cos(R(th))},${oy-46*Math.sin(R(th))}" fill="none" stroke="var(--mute)" stroke-width="1.5"/><text x="${ox+60}" y="${oy-8}" fill="var(--mute)" font-size="16" font-family="Noto Serif,serif" font-style="italic">φ</text>`;
+ const bw=86,bh=62,d=L*0.52,cx=ox+e[0]*d+n[0]*bh/2,cy=oy+e[1]*d+n[1]*bh/2;
+ s+=box(cx,cy,th,bw,bh);
+ const sh=k=>!S.hide||k!==opt.main;
+ if(opt.u){const ux=e[0]*S.dir,uy=e[1]*S.dir,bx=cx+n[0]*(bh/2+26)-ux*28,by=cy+n[1]*(bh/2+26)-uy*28;s+=arrow(bx,by,ux*60,uy*60,'var(--u)','u',{k:16,ox:-uy*0,oy:-18})}
+ if(opt.w&&sh('w')){s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${oy+30}" stroke="var(--w)" stroke-dasharray="3 5" opacity=".5"/>`;s+=arrow(cx,cy,0,105,css('w'),'w',{k:22,ox:20,oy:-14})}
+ if(opt.n&&sh('n')){s+=arrow(cx,cy,n[0]*105,n[1]*105,css('n'),'N',{k:22});
+  const p=[cx-n[0]*bh/2,cy-n[1]*bh/2],q=10;s+=`<path d="M${p[0]+e[0]*q},${p[1]+e[1]*q} l${n[0]*q},${n[1]*q} l${-e[0]*q},${-e[1]*q}" fill="none" stroke="var(--n)" stroke-width="1.5"/>`}
+ if(opt.tr&&sh('tr'))s+=arrow(cx,cy,-e[0]*S.dir*95,-e[1]*S.dir*95,css('tr'),'T',{k:22,ox:-n[0]*6,oy:-n[1]*6-0});
+ return s+dot(cx,cy)}
+
+function pendulum(){
+ const px=300,py=46,L=230,a=R(S.ph),bx=px+L*Math.sin(a),by=py+L*Math.cos(a);
+ let s=`<rect x="${px-70}" y="${py-16}" width="140" height="16" fill="var(--line)"/>`+hatchLine(px+70,py,px-70,py,1).replace('stroke-width="2.5"','stroke-width="2.5"');
+ s+=`<line x1="${px}" y1="${py}" x2="${px}" y2="${py+L+40}" stroke="var(--mute)" stroke-dasharray="3 5" opacity=".6"/>`;
+ s+=`<line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="var(--ink)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+ s+=`<circle cx="${bx}" cy="${by}" r="26" fill="var(--obj)" stroke="var(--objE)" stroke-width="2.5"/>`;
+ if(!S.hide)s+=arrow(bx,by,(px-bx)/L*110,(py-by)/L*110,css('tv'),F.tv.s,{k:24,ox:(S.ph>=0?-22:22)});
+ return s+dot(bx,by)}
+
+function spring(){
+ const wx=50,y=250,nat=240,len=S.len,bw=70,bx=wx+len,cx=bx+bw/2;
+ let s=hatchLine(wx,y-80,wx,y+40,-1)+hatchLine(wx,y+36,560,y+36,1);
+ const coils=12,amp=18;let p=`M${wx},${y} L${wx+12},${y}`;const span=len-24;for(let i=0;i<coils;i++){const x=wx+12+span*(i+0.5)/coils;p+=` L${x},${y+(i%2?amp:-amp)}`}p+=` L${bx-12},${y} L${bx},${y}`;
+ s+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>`;
+ s+=`<line x1="${wx+nat}" y1="${y-95}" x2="${wx+nat}" y2="${y+34}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${wx}" y1="${y-88}" x2="${wx+nat}" y2="${y-88}" stroke="var(--mute)" stroke-width="1.3"/><path d="M${wx},${y-88} l9,-5 v10z M${wx+nat},${y-88} l-9,-5 v10z" fill="var(--mute)"/><text x="${wx+nat/2}" y="${y-98}" text-anchor="middle" fill="var(--mute)" font-size="16">φυσικό μήκος</text>`;
+ s+=`<rect x="${bx}" y="${y-31}" width="${bw}" height="62" rx="5" fill="var(--obj)" stroke="var(--objE)" stroke-width="2.5"/>`;
+ const dl=nat-len;if(!S.hide&&Math.abs(dl)>3)s+=arrow(cx,y,Math.sign(dl)*Math.min(150,25+Math.abs(dl)*0.9),0,css('fe'),F.fe.s,{k:0,oy:-30,ox:Math.sign(dl)*-10});
+ return s+dot(cx,y)}
+
+const T={
+ w:{rule:'Κέντρο βάρους, κατακόρυφα προς τα κάτω (προς το κέντρο της Γης).',txt:'Είναι η δύναμη που ασκεί η Γη στο σώμα.',state:()=>`Όποια κι αν είναι η κλίση, το βάρος μένει κατακόρυφο, όχι κάθετο στο επίπεδο.`,ctl:'th'},
+ n:{rule:'Κάθετα στην επιφάνεια επαφής, με φορά από την επιφάνεια προς το σώμα.',txt:'Είναι η δύναμη που ασκεί μια επιφάνεια σ\' ένα σώμα που ακουμπά πάνω της.',state:()=>S.th===0?'Σε οριζόντιο δάπεδο η κάθετη επιφάνεια είναι κατακόρυφη.':`Η N σχηματίζει ορθή γωνία με το επίπεδο, όχι με το έδαφος.`,ctl:'th'},
+ tv:{rule:'Πάντα πάνω στο νήμα, με φορά από το σώμα προς το νήμα.',txt:'Είναι η δύναμη που ασκεί ένα τεντωμένο νήμα στο σώμα που είναι δεμένο σ\' αυτό. Ένα νήμα μπορεί μόνο να «τραβήξει», δεν μπορεί να «σπρώξει».',state:()=>'Όπως κι αν γείρει το νήμα, η τάση δείχνει κατά μήκος του, προς το σημείο ανάρτησης.',ctl:'ph'},
+ tr:{rule:'Παράλληλα στην επιφάνεια επαφής, με φορά αντίθετη από τη φορά που γλιστρά το σώμα.',txt:'Είναι η δύναμη που ασκεί μια επιφάνεια σ\' ένα σώμα που γλιστρά πάνω της.',state:()=>`Το σώμα γλιστρά ${S.dir>0?(S.th?'προς τα πάνω':'προς τα δεξιά'):(S.th?'προς τα κάτω':'προς τα αριστερά')}, άρα η τριβή δείχνει ${S.dir>0?(S.th?'προς τα κάτω':'προς τα αριστερά'):(S.th?'προς τα πάνω':'προς τα δεξιά')}.`,ctl:'th dir'},
+ fe:{rule:'Στη διεύθυνση του άξονα του ελατηρίου, με φορά που τείνει να το επαναφέρει στο φυσικό του μήκος.',txt:'Είναι η δύναμη που ασκεί ένα παραμορφωμένο ελατήριο στο σώμα που είναι δεμένο σ\' αυτό.',state:()=>{const d=240-S.len;return Math.abs(d)<=3?'Φυσικό μήκος: το ελατήριο δεν είναι παραμορφωμένο, άρα δεν ασκεί δύναμη.':d>0?'Συμπιεσμένο: το ελατήριο σπρώχνει το σώμα μακριά από αυτό.':'Επιμηκυμένο: το ελατήριο τραβάει το σώμα προς αυτό.'},ctl:'len'},
+ all:{rule:'Σε κάθε σώμα σχεδιάζουμε όλες τις δυνάμεις που ασκούν σ\' αυτό άλλα σώματα, με αρχή το κέντρο του.',txt:'Ένα σώμα γλιστρά σε κεκλιμένο επίπεδο. Ποια σώματα ασκούν δύναμη πάνω του; Η Γη (βάρος) και η επιφάνεια (κάθετη δύναμη και τριβή).',state:()=>'Άναψε ή σβήσε κάθε δύναμη για να τις δεις μία μία.',ctl:'th dir show'}
+};
+
+function controls(c){let h='';const col=S.tab==='all'?'ink':F[S.tab].c;
+ if(c.includes('th'))h+=`<div class="ctl"><label for="th">Κλίση επιπέδου <output id="o-th">${S.th}°</output></label><input type="range" id="th" min="0" max="50" value="${S.th}"></div>`;
+ if(c.includes('ph'))h+=`<div class="ctl"><label for="ph">Γωνία νήματος <output id="o-ph">${S.ph}°</output></label><input type="range" id="ph" min="-55" max="55" value="${S.ph}"></div>`;
+ if(c.includes('len'))h+=`<div class="ctl"><label for="len">Μήκος ελατηρίου <output id="o-len"></output></label><input type="range" id="len" min="130" max="350" value="${S.len}"></div><div class="seg" style="margin-top:6px"><button class="btn" data-len="170">Συμπιεσμένο</button><button class="btn" data-len="240">Φυσικό μήκος</button><button class="btn" data-len="320">Επιμηκυμένο</button></div>`;
+ if(c.includes('dir'))h+=`<div class="ctl"><label>Φορά ολίσθησης <span class="v">u</span></label><div class="seg"><button class="btn" data-dir="1" aria-pressed="${S.dir>0}">${S.th?'Προς τα πάνω':'Προς τα δεξιά'}</button><button class="btn" data-dir="-1" aria-pressed="${S.dir<0}">${S.th?'Προς τα κάτω':'Προς τα αριστερά'}</button></div></div>`;
+ if(c.includes('show'))h+=`<div class="ctl"><label>Δυνάμεις στο σχήμα</label><div class="seg">${['w','n','tr'].map(k=>`<button class="btn" data-show="${k}" aria-pressed="${S.show[k]}" style="--c:${css(F[k].c)}"><span class="v" style="color:var(--${F[k].c})">${F[k].h||F[k].s}</span> ${F[k].n}</button>`).join('')}</div></div>`;
+ else h+=`<div class="ctl"><button class="btn main" id="hide">${S.hide?'Δείξε τη δύναμη':'Κρύψε τη δύναμη'}</button></div>`;
+ return h}
+
+function scene(){const t=S.tab;
+ if(t==='tv')return pendulum();if(t==='fe')return spring();
+ if(t==='w')return incline({w:1,main:'w'});if(t==='n')return incline({n:1,main:'n'});
+ if(t==='tr')return incline({tr:1,u:1,main:'tr'});
+ return incline({w:S.show.w,n:S.show.n,tr:S.show.tr,u:1})}
+
+function draw(){$('svg').innerHTML=scene();const st=$('state');if(st)st.textContent=S.hide?'Πού νομίζεις ότι δείχνει η δύναμη; Σκέψου και μετά πάτα «Δείξε».':T[S.tab].state();
+ const o=$('o-len');if(o){const d=240-S.len;o.textContent=Math.abs(d)<=3?'φυσικό':d>0?'συμπιεσμένο':'επιμηκυμένο'}}
+
+function render(full){
+ for(const b of $('tabs').children)b.setAttribute('aria-selected',String(b.dataset.id===S.tab));
+ const t=T[S.tab],c=S.tab==='all'?'ink':F[S.tab].c,f=F[S.tab];
+ $('side').style.setProperty('--c',css(c));
+ $('side').innerHTML=`<h2>${S.tab==='all'?'Όλες οι δυνάμεις μαζί':`${f.n} (<span class="v" style="color:var(--${c})">${f.h||f.s}</span>)`}</h2><p>${t.txt}</p><div class="rule">Πώς τη σχεδιάζουμε: ${t.rule}</div>${controls(t.ctl)}<div class="state" id="state" aria-live="polite"></div>${S.tab==='tv'?'<p class="note">Όταν δύο σώματα συνδέονται με τεντωμένο νήμα αμελητέας μάζας, οι δυνάμεις που ασκεί το νήμα στα δύο σώματα έχουν ίσα μέτρα.</p>':''}`;
+ draw()}
+
+$('side').addEventListener('input',e=>{const id=e.target.id;if(!['th','ph','len'].includes(id))return;S[id]=+e.target.value;const o=$('o-'+id);if(o&&id!=='len')o.textContent=S[id]+'°';
+ if(id==='th'&&(S.tab==='tr'||S.tab==='all')){const bs=$('side').querySelectorAll('[data-dir]');if(bs.length){bs[0].textContent=S.th?'Προς τα πάνω':'Προς τα δεξιά';bs[1].textContent=S.th?'Προς τα κάτω':'Προς τα αριστερά'}}
+ draw()});
+$('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='hide'){S.hide=!S.hide;b.textContent=S.hide?'Δείξε τη δύναμη':'Κρύψε τη δύναμη';draw();return}
+ if(b.dataset.dir){S.dir=+b.dataset.dir;for(const x of $('side').querySelectorAll('[data-dir]'))x.setAttribute('aria-pressed',String(x===b));draw()}
+ if(b.dataset.len){S.len=+b.dataset.len;$('len').value=S.len;draw()}
+ if(b.dataset.show){const k=b.dataset.show;S.show[k]=!S.show[k];b.setAttribute('aria-pressed',String(S.show[k]));draw()}});
+
+render(true);
+}
+</script>
+</body>
+</html>

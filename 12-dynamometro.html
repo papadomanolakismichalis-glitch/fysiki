@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Το δυναμόμετρο</title>
+<meta name="claude:search" content="Εικονικό δυναμόμετρο για μαθητές Λυκείου: ο μαθητής κρεμάει βαρίδια ή ένα άγνωστο σώμα, βλέπει το ελατήριο να επιμηκύνεται και διαβάζει την ένδειξη στην κλίμακα. Καταγράφει μετρήσεις σε πίνακα, σχεδιάζει τη γραφική παράσταση δύναμης – επιμήκυνσης και βρίσκει τη σταθερά του ελατηρίου, σαν εργαστηριακή άσκηση για τον νόμο του Hooke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Noto+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ήρεμη, σχολική, εργαστηριακή
+   IDEA: πάγκος εργαστηρίου με ορθοστάτη, δυναμόμετρο και κουτί με βαρίδια
+   PICTURE: μεταλλικό δυναμόμετρο με κόκκινο δείκτη, ελατήριο που ταλαντώνεται και ηρεμεί, βαρίδια στο άγκιστρο
+   COLOUR AND TYPE: λευκό χαρτί, μελάνι, κόκκινος δείκτης, μπλε βάρος, μωβ δύναμη ελατηρίου · Commissioner + Noto Serif
+   LAYOUT: τίτλος, όργανο αριστερά και χειριστήρια δεξιά, από κάτω πίνακας μετρήσεων και γράφημα */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#151a28,#e9ecf5);--mute:light-dark(#5b6476,#9ca5b8);--line:light-dark(#dfe3eb,#2a3148);--card:light-dark(#f6f7fa,#161b2e);--stage:light-dark(#fbfbf8,#12172a);--ptr:light-dark(#d62d3a,#ff5a66);--w:light-dark(#2457c5,#6aa0ff);--fe:light-dark(#7a3fc6,#b98cff);--ok:light-dark(#0a7d55,#4fd6a0);--metal1:light-dark(#f4f6f9,#3a4258);--metal2:light-dark(#c9d0da,#232a3d);--stone:light-dark(#b9a48a,#6b5a45);--brass:light-dark(#d4ae55,#c9a44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:21px;margin:0 0 8px;line-height:1.2}
+.v{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:700}
+.btn{font:600 15px/1.1 Commissioner,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--ptr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.intro{color:var(--mute);max-width:66ch;margin:0}
+</style>
+<section class="band">
+<div class="wrap">
+<h1>Το δυναμόμετρο</h1>
+<p class="intro">Το δυναμόμετρο είναι ένα ελατήριο με κλίμακα. Όσο μεγαλύτερη δύναμη ασκείται στο άγκιστρο, τόσο περισσότερο επιμηκύνεται το ελατήριο. Κρέμασε βαρίδια, διάβασε την ένδειξη και κατέγραψε τις μετρήσεις σου.</p>
+</div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;justify-content:center}
+.stage svg{display:block;width:100%;max-width:420px;height:auto;max-height:80vh}
+.side{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px}
+.read{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+.big{font-size:clamp(30px,5vw,40px);font-weight:800;line-height:1;white-space:nowrap}
+.big small{font-size:18px;font-weight:600;color:var(--mute)}
+.msg{margin:10px 0 0;font-weight:600}
+.warn{color:var(--ptr)}
+.guess{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.guess input{width:110px;font:16px Commissioner,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap lab">
+<div class="stage"><svg id="svg" viewBox="0 0 440 770" role="img" aria-label="Δυναμόμετρο με βαρίδια στο άγκιστρο"></svg></div>
+<div class="side">
+ <div class="card">
+  <p class="lbl">Όργανο</p>
+  <div class="row" id="dyns"></div>
+ </div>
+ <div class="card">
+  <p class="lbl">Κρέμασε βαρίδια (μέχρι 5)</p>
+  <div class="row" id="wts"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="pop">Βγάλε το τελευταίο</button><button class="btn" id="clr">Άδειασε το άγκιστρο</button></div>
+ </div>
+ <div class="card">
+  <div class="read">
+   <div><p class="lbl">Ένδειξη δυναμομέτρου</p><div class="big" id="F">–</div></div>
+   <div><p class="lbl">Επιμήκυνση <span class="v">Δl</span></p><div class="big" id="dl">–</div></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="showR" aria-pressed="false">Δείξε την ένδειξη</button><button class="btn" id="rec">Κατέγραψε τη μέτρηση</button></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+ </div>
+ <div class="card">
+  <p class="lbl">Πρόκληση: ζύγισε ένα άγνωστο σώμα</p>
+  <div class="row"><button class="btn" id="mys">Κρέμασε άγνωστο σώμα</button></div>
+  <div class="guess" style="margin-top:8px"><label for="g">Βάρος <span class="v">w</span> =</label><input id="g" type="text" inputmode="decimal" placeholder="π.χ. 3,5"><span>N</span><button class="btn" id="chk">Έλεγξε</button></div>
+  <p class="msg" id="gmsg" aria-live="polite"></p>
+ </div>
+</div>
+</div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child,th:first-child{text-align:left}
+.empty{color:var(--mute);font-size:15px;margin:8px 0}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kbox{margin:10px 0 0;font-size:16px}
+.theory{border-left:4px solid var(--fe);padding:4px 0 4px 12px;margin:0 0 12px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Μετρήσεις και νόμος του Hooke</h2>
+<p class="theory">Όταν το σώμα ισορροπεί, η δύναμη του ελατηρίου και το βάρος εξουδετερώνονται, άρα το δυναμόμετρο δείχνει το βάρος του σώματος. Η δύναμη είναι ανάλογη της επιμήκυνσης: <span class="v">F = k·Δl</span>.</p>
+<div class="res">
+ <div class="card"><div id="tbl"></div><div class="row" style="margin-top:10px"><button class="btn" id="tclr">Σβήσε τις μετρήσεις</button></div></div>
+ <div class="card"><div class="fig"><svg id="ch" role="img" aria-label="Γραφική παράσταση F – Δl"></svg></div><p class="kbox" id="kbox"></p></div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=(v,p=1)=>Number(v.toFixed(p)).toLocaleString('el-GR',{minimumFractionDigits:p,maximumFractionDigits:p});
+const DY=[{id:'A',n:'Δυναμόμετρο 0–10 N',R:10,k:50,minor:0.5},{id:'B',n:'Δυναμόμετρο 0–5 N',R:5,k:25,minor:0.25}];
+const WTS=[0.5,1,2,5];
+const S={dy:DY[0],w:[],mys:0,show:false,rows:[]};
+let x=0,v=0,last=0,raf=0;
+const PX=10,Y0=100,ROD=230,MAXCM=22;
+
+$('dyns').innerHTML=DY.map((d,i)=>`<button class="btn" data-d="${i}" aria-pressed="${i===0}">${d.n}</button>`).join('');
+$('wts').innerHTML=WTS.map(w=>`<button class="btn" data-w="${w}">+ ${nf(w,w%1?1:0)} N</button>`).join('');
+$('dyns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dy=DY[+b.dataset.d];for(const c of $('dyns').children)c.setAttribute('aria-pressed',String(c===b));S.rows=[];table();kick()});
+$('wts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.w.length>=5)return;if(S.mys){S.mys=0;S.w=[];$('gmsg').textContent=''}S.w.push(+b.dataset.w);kick()});
+$('pop').onclick=()=>{if(S.mys){S.mys=0;$('gmsg').textContent=''}else S.w.pop();kick()};
+$('clr').onclick=()=>{S.w=[];S.mys=0;$('gmsg').textContent='';kick()};
+$('showR').onclick=()=>{S.show=!S.show;$('showR').setAttribute('aria-pressed',String(S.show));$('showR').textContent=S.show?'Κρύψε την ένδειξη':'Δείξε την ένδειξη';ui()};
+$('mys').onclick=()=>{const R=S.dy.R,mx=Math.floor(R*2*0.9);let m;do{m=0.5*(2+Math.floor(Math.random()*(mx-1)))}while(m===S.mys);S.mys=m;S.w=[];$('g').value='';$('gmsg').textContent='Διάβασε την κλίμακα και γράψε το βάρος.';$('gmsg').className='msg';kick()};
+$('chk').onclick=()=>{if(!S.mys){$('gmsg').textContent='Κρέμασε πρώτα το άγνωστο σώμα.';return}const g=parseFloat($('g').value.replace(',','.'));const m=$('gmsg');
+ if(isNaN(g)){m.textContent='Γράψε έναν αριθμό.';m.className='msg';return}
+ if(Math.abs(g-S.mys)<=S.dy.minor/2+1e-9){m.textContent=`Σωστά! Το σώμα έχει βάρος ${nf(S.mys)} N.`;m.className='msg';m.style.color='var(--ok)'}
+ else{m.textContent=`Όχι ακριβώς. Κοίτα πού σταματά ο κόκκινος δείκτης. Κάθε μικρή γραμμή αντιστοιχεί σε ${nf(S.dy.minor,2)} N.`;m.className='msg warn';m.style.color=''}};
+$('rec').onclick=()=>{const F=force();if(F<=0||F>S.dy.R)return;const dl=F/S.dy.k*100;if(S.rows.some(r=>Math.abs(r.F-F)<1e-9)){$('msg').textContent='Αυτή η μέτρηση υπάρχει ήδη στον πίνακα.';return}S.rows.push({F,dl});S.rows.sort((a,b)=>a.F-b.F);table();$('msg').textContent='Η μέτρηση καταγράφηκε.'};
+$('tclr').onclick=()=>{S.rows=[];table()};
+
+const force=()=>S.mys||S.w.reduce((a,b)=>a+b,0);
+const target=()=>Math.min(MAXCM,force()/S.dy.k*100);
+function kick(){$('msg').textContent='';ui();if(matchMedia('(prefers-reduced-motion:reduce)').matches){x=target();v=0;draw();return}if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+function step(t){const dt=Math.min(0.033,(t-last)/1000);last=t;const T=target();v+=((T-x)*60-v*3.2)*dt;x+=v*dt;if(x>MAXCM){x=MAXCM;v=0}if(x<0){x=0;v=Math.max(0,v)}draw();
+ if(Math.abs(T-x)<0.005&&Math.abs(v)<0.01){x=T;v=0;draw();raf=0;ui();return}raf=requestAnimationFrame(step)}
+
+function arrow(x1,y1,dy,col,lab){if(Math.abs(dy)<4)return '';const s=Math.sign(dy),y2=y1+dy,h=12;return `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y2-s*h}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${x1},${y2} L${x1-7},${y2-s*h} L${x1+7},${y2-s*h}Z" fill="${col}"/><text x="${x1+14}" y="${y2-s*6}" fill="${col}" font-family="Noto Serif,serif" font-style="italic" font-weight="700" font-size="20">${lab}</text>`}
+
+function draw(){
+ const d=S.dy,py=Y0+x*PX,hy=py+ROD,F=force(),over=F>d.R;
+ let s=`<defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="var(--metal2)"/><stop offset=".45" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient></defs>`;
+ s+=`<rect x="60" y="0" width="320" height="16" fill="var(--line)"/><line x1="60" y1="16" x2="380" y2="16" stroke="var(--ink)" stroke-width="2.5"/>`;
+ s+=`<circle cx="220" cy="30" r="12" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`;
+ s+=`<rect x="175" y="42" width="90" height="${Y0+MAXCM*PX+24-42}" rx="10" fill="url(#mt)" stroke="var(--ink)" stroke-width="2"/>`;
+ // scale
+ const n=Math.round(d.R/d.minor);for(let i=0;i<=n;i++){const val=i*d.minor,y=Y0+val/d.k*100*PX,maj=Math.abs(val-Math.round(val))<1e-9;
+  s+=`<line x1="${maj?227:240}" y1="${y}" x2="263" y2="${y}" stroke="var(--ink)" stroke-width="${maj?2:1}"/>`;if(maj)s+=`<text x="276" y="${y+5}" fill="var(--ink)" font-size="15" font-weight="600">${val}</text>`}
+ s+=`<text x="276" y="${Y0-14}" fill="var(--mute)" font-size="14">N</text>`;
+ // spring inside tube, left half
+ const top=50,coils=14,len=py-top,cx=200;let p=`M${cx},${top}`;for(let i=0;i<coils;i++){p+=` L${cx+(i%2?-11:11)},${top+len*(i+0.5)/coils}`}p+=` L${cx},${py}`;
+ s+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+ // pointer
+ s+=`<line x1="182" y1="${py}" x2="262" y2="${py}" stroke="var(--ptr)" stroke-width="3.5"/><circle cx="200" cy="${py}" r="4" fill="var(--ptr)"/>`;
+ // rod + hook
+ s+=`<line x1="200" y1="${py}" x2="200" y2="${hy}" stroke="var(--ink)" stroke-width="3"/><path d="M200,${hy} v10 a10 10 0 1 1 -14 9" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>`;
+ // load
+ let y=hy+26,cy=0,h=0;
+ if(S.mys){s+=`<line x1="196" y1="${hy+18}" x2="200" y2="${y+4}" stroke="var(--ink)" stroke-width="2"/><path d="M168,${y+20} q-6,-20 24,-18 q34,-4 40,22 q6,34 -30,38 q-38,2 -34,-42z" fill="var(--stone)" stroke="var(--ink)" stroke-width="2"/><text x="200" y="${y+36}" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="800">?</text>`;cy=y+30;h=60}
+ else if(S.w.length){s+=`<line x1="186" y1="${hy+19}" x2="200" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+  for(const w of S.w){const bw=38+Math.sqrt(w)*26,bh=32;s+=`<rect x="${200-bw/2}" y="${y}" width="${bw}" height="${bh}" rx="5" fill="var(--brass)" stroke="var(--ink)" stroke-width="1.8"/><text x="200" y="${y+22}" text-anchor="middle" fill="#1a1406" font-size="14" font-weight="800">${nf(w,w%1?1:0)} N</text>`;y+=bh+2}
+  cy=(hy+26+y)/2;h=y-hy-26}
+ // free body diagram
+ if(F>0){const fx=360,kp=Math.min(11,110/d.R),fe=x/100*d.k*kp,ww=F*kp;
+  s+=`<text x="${fx}" y="${cy-130}" text-anchor="middle" fill="var(--mute)" font-size="13">δυνάμεις</text><text x="${fx}" y="${cy-115}" text-anchor="middle" fill="var(--mute)" font-size="13">στο σώμα</text>`;
+  s+=arrow(fx,cy,-fe,'var(--fe)','F')+`<text x="${fx+26}" y="${cy-fe+12}" fill="var(--fe)" font-size="12" font-style="italic">ελ</text>`;
+  s+=arrow(fx,cy,ww,'var(--w)','w');s+=`<circle cx="${fx}" cy="${cy}" r="5" fill="var(--ink)"/><line x1="236" y1="${cy}" x2="${fx-10}" y2="${cy}" stroke="var(--mute)" stroke-dasharray="2 4"/>`}
+ if(over)s+=`<text x="220" y="${Y0+MAXCM*PX+56}" text-anchor="middle" fill="var(--ptr)" font-size="16" font-weight="800">Υπέρβαση ορίου!</text>`;
+ $('svg').innerHTML=s;
+}
+
+function ui(){const F=force(),d=S.dy,over=F>d.R,moving=!!raf;
+ const sh=S.show&&!S.mys;
+ $('F').innerHTML=sh&&F>0&&!over?`${nf(F,d.minor<0.5?2:1)} <small>N</small>`:'–';
+ $('dl').innerHTML=sh&&F>0&&!over?`${nf(F/d.k*100,1)} <small>cm</small>`:'–';
+ const m=$('msg');m.className='msg'+(over?' warn':'');
+ if(over)m.textContent=`Το βάρος ξεπερνά το όριο του οργάνου (${d.R} N). Το ελατήριο κινδυνεύει να παραμορφωθεί μόνιμα. Βγάλε κάποιο βαρίδι ή διάλεξε άλλο δυναμόμετρο.`;
+ else if(!m.textContent&&F===0)m.textContent='Κρέμασε ένα βαρίδι στο άγκιστρο.';
+ $('rec').disabled=F<=0||over||!!S.mys;$('pop').disabled=!S.w.length&&!S.mys;$('clr').disabled=!S.w.length&&!S.mys;
+ for(const b of $('wts').children)b.disabled=S.w.length>=5&&!S.mys;
+ draw()}
+
+function table(){
+ const r=S.rows;$('tbl').innerHTML=r.length?`<table><thead><tr><th>α/α</th><th>F (N)</th><th>Δl (cm)</th><th>F/Δl (N/m)</th></tr></thead><tbody>${r.map((o,i)=>`<tr><td>${i+1}</td><td>${nf(o.F,2)}</td><td>${nf(o.dl,1)}</td><td>${nf(o.F/(o.dl/100),0)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Δεν υπάρχουν ακόμα μετρήσεις. Κρέμασε βαρίδια και πάτα «Κατέγραψε τη μέτρηση».</p>';
+ $('kbox').innerHTML=r.length>=2?`Τα σημεία βρίσκονται σε ευθεία που περνά από την αρχή των αξόνων, άρα η F είναι ανάλογη της Δl. Η κλίση της ευθείας είναι η σταθερά του ελατηρίου: <b class="v">k</b> = <b>${nf(S.dy.k,0)} N/m</b>.`:r.length===1?'Κατέγραψε τουλάχιστον δύο μετρήσεις για να φανεί η ευθεία.':'';
+ chart()}
+
+const ch=$('ch');
+function chart(){const W=ch.clientWidth,H=ch.clientHeight;if(!W)return;const d=S.dy,ml=46,mb=40,mt=14,mr=14,pw=W-ml-mr,ph=H-mt-mb,XM=20,YM=d.R;
+ const X=v=>ml+v/XM*pw,Y=v=>mt+ph-v/YM*ph;let s='';
+ for(let i=0;i<=4;i++){const xv=i*5,yv=i*YM/4;s+=`<line x1="${X(xv)}" y1="${mt}" x2="${X(xv)}" y2="${mt+ph}" stroke="var(--line)"/><text x="${X(xv)}" y="${H-mb+20}" text-anchor="middle" fill="var(--mute)" font-size="12">${xv}</text><line x1="${ml}" y1="${Y(yv)}" x2="${ml+pw}" y2="${Y(yv)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(yv)+4}" text-anchor="end" fill="var(--mute)" font-size="12">${nf(yv,yv%1?1:0)}</text>`}
+ s+=`<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ s+=`<text x="${ml+pw}" y="${H-4}" text-anchor="end" fill="var(--ink)" font-size="13">Δl (cm)</text><text x="${ml+6}" y="${mt+12}" fill="var(--ink)" font-size="13">F (N)</text>`;
+ if(S.rows.length>=2)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(XM)}" y2="${Y(d.k*XM/100)}" stroke="var(--fe)" stroke-width="2.5"/>`;
+ for(const o of S.rows)s+=`<circle cx="${X(o.dl)}" cy="${Y(o.F)}" r="6" fill="var(--ptr)" stroke="var(--bg)" stroke-width="2"/>`;
+ ch.innerHTML=s}
+const ro=new ResizeObserver(chart);ro.observe(ch);
+
+table();ui();
+}
+</script>
+</body>
+</html>
